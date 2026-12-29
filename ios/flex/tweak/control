@@ -1,0 +1,9 @@
+Package: net.anon.flextweak
+Name: AnonFLEX
+Version: 1.0
+Architecture: iphoneos-arm64
+Description: FLEX (Flipboard Explorer) injected into every app — shake or three-finger triple-tap to inspect views, heap objects, classes, defaults, sandbox files, logs and network history.
+Maintainer: anon
+Author: anon · FLEX by FLEX Team / Flipboard (BSD)
+Section: Tweaks
+Depends: mobilesubstrate

@@ -1,0 +1,977 @@
+{
+ "meta": {
+  "pkg": "com.waenhancer",
+  "version": "2.1.0-beta-2",
+  "targets": [
+   "com.whatsapp",
+   "com.whatsapp.w4b"
+  ],
+  "whatsapp_installed": "2.26.49.97 (264909700)",
+  "entry": "com.waenhancer.xposed.MainHook"
+ },
+ "features": [
+  {
+   "group": "automation",
+   "class": "PresenceToastsHook",
+   "name": "Presence Toasts",
+   "keys": [
+    "toastdeleted"
+   ],
+   "queries": [
+    "waex_presence_message_handler_v4"
+   ],
+   "anchors": [
+    "upsertUserReceiptForMessage/INSERT_RECEIPT_USER"
+   ]
+  },
+  {
+   "group": "automation",
+   "class": "TaskerIntegrationHook",
+   "name": "Tasker Integration",
+   "keys": [
+    "tasker_integration"
+   ],
+   "queries": [
+    "waex_receipt_incoming_msg_method"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "automation",
+   "class": "b",
+   "name": "b",
+   "keys": [
+    "toast_viewed_status",
+    "toast_viewed_message"
+   ],
+   "queries": [],
+   "anchors": []
+  },
+  {
+   "group": "automation",
+   "class": "f",
+   "name": "f",
+   "keys": [
+    "typing_online_toasts"
+   ],
+   "queries": [],
+   "anchors": []
+  },
+  {
+   "group": "conversation",
+   "class": "AntiEditMessagesHook",
+   "name": "AntiEditMessages",
+   "keys": [
+    "anti_edit_messages"
+   ],
+   "queries": [
+    "waex_original_key_for_edited_message_v1",
+    "waex_anti_edit_method_v14",
+    "waex_fmessage_class",
+    "waex_shared_msg_proc_plaintext"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "conversation",
+   "class": "BroadcastTagHook",
+   "name": "Broadcast Message Icon",
+   "keys": [
+    "broadcast_tag"
+   ],
+   "queries": [
+    "waex_broadcast_mark"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "conversation",
+   "class": "ChatBubbleColorsHook",
+   "name": "Chat Bubble Colors",
+   "keys": [
+    "bubble_colors"
+   ],
+   "queries": [
+    "waex_bubble_layer_factories_v2"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "conversation",
+   "class": "ChatLimitsBypassHook",
+   "name": "Chat Limits Bypass",
+   "keys": [
+    "unlimited_pinned_chats"
+   ],
+   "queries": [
+    "waex_chat_settings_set_pin",
+    "waex_pinned_hash_set_getter",
+    "waex_multi_selection_limit_info_class",
+    "waex_forward_limit_getter",
+    "waex_revoke_time_window_check",
+    "waex_pinned_premium_upsell_v2",
+    "waex_trim_excess_pins_v2",
+    "waex_pin_selected_chats_v2",
+    "waex_pin_chat_handler_v2",
+    "waex_pin_cap_getter_v4"
+   ],
+   "anchors": [
+    "ConversationPinHelper/trimExcessPinnedChats",
+    "PinChatHandler/setArchive"
+   ]
+  },
+  {
+   "group": "conversation",
+   "class": "CopyStampRemovalHook",
+   "name": "Remove Copied Message Stamp",
+   "keys": [
+    "stamp_copied_message"
+   ],
+   "queries": [
+    "waex_copy_messages_v1"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "conversation",
+   "class": "CopyStatusTextHook",
+   "name": "CopyStatusText",
+   "keys": [],
+   "queries": [],
+   "anchors": []
+  },
+  {
+   "group": "conversation",
+   "class": "DoubleTapReactionHook",
+   "name": "Double Tap Reaction",
+   "keys": [
+    "doubletap2like"
+   ],
+   "queries": [
+    "waex_doubletap_fmessage",
+    "waex_fmessage_core",
+    "waex_reaction_sender_v2"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "conversation",
+   "class": "JumpFirstMessageHook",
+   "name": "JumpToFirstMessage",
+   "keys": [
+    "jump_to_first_message"
+   ],
+   "queries": [],
+   "anchors": []
+  },
+  {
+   "group": "conversation",
+   "class": "MessageDeviceSourceHook",
+   "name": "MessageDeviceSource",
+   "keys": [
+    "message_device_source"
+   ],
+   "queries": [
+    "waex_device_id",
+    "waex_deleted_ts",
+    "waex_stt_file",
+    "waex_shared_msg_proc_plaintext",
+    "waex_fmessage_class",
+    "waex_device_jid_class"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "conversation",
+   "class": "MinorFixesHook",
+   "name": "MinorFixes",
+   "keys": [],
+   "queries": [],
+   "anchors": []
+  },
+  {
+   "group": "conversation",
+   "class": "PreserveDeleteForMeHook",
+   "name": "PreserveDeleteForMe",
+   "keys": [],
+   "queries": [
+    "waex_delete_for_me_method_v7"
+   ],
+   "anchors": [
+    "databases/wa.db"
+   ]
+  },
+  {
+   "group": "conversation",
+   "class": "ReactionSenderResolver",
+   "name": "ReactionSenderResolver",
+   "keys": [],
+   "queries": [],
+   "anchors": [
+    "FMessage/getSenderUserJid/key.id",
+    "FMessage/getSenderUserJid"
+   ]
+  },
+  {
+   "group": "conversation",
+   "class": "RemoveSeeMoreHook",
+   "name": "Remove See More",
+   "keys": [
+    "removeseemore"
+   ],
+   "queries": [
+    "waex_message_text_limits_v1"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "conversation",
+   "class": "RevokeDialogClock",
+   "name": "RevokeDialogClock",
+   "keys": [],
+   "queries": [
+    "waex_revoke_server_clock_v1",
+    "waex_delete_dialog_builder_v1"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "conversation",
+   "class": "SeenTraceHook",
+   "name": "Seen Trace",
+   "keys": [
+    "seen_trace"
+   ],
+   "queries": [
+    "waex_seen_trace",
+    "waex_seen_trace_msg_id",
+    "waex_seen_trace_actionmode_cb_v1"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "conversation",
+   "class": "StickerConfirmHook",
+   "name": "StickerConfirmation",
+   "keys": [
+    "sticker_confirm_alert"
+   ],
+   "queries": [],
+   "anchors": []
+  },
+  {
+   "group": "conversation",
+   "class": "StickerOutlineHook",
+   "name": "Remove Sticker Outline",
+   "keys": [
+    "remove_sticker_white_outline"
+   ],
+   "queries": [
+    "waex_sticker_outline_renderer_v1"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "conversation",
+   "class": "b",
+   "name": "b",
+   "keys": [],
+   "queries": [
+    "waex_msg_id",
+    "waex_key_id",
+    "waex_msg_text"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "conversation",
+   "class": "d",
+   "name": "d",
+   "keys": [],
+   "queries": [
+    "waex_broadcast_mark"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "conversation",
+   "class": "e",
+   "name": "e",
+   "keys": [],
+   "queries": [],
+   "anchors": [
+    "databases/msgstore.db"
+   ]
+  },
+  {
+   "group": "customization",
+   "class": "ChannelRecommendationsFilterHook",
+   "name": "Channel Recommendations Filter",
+   "keys": [
+    "channels_enhancements"
+   ],
+   "queries": [
+    "waex_channel_rec_class"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "customization",
+   "class": "ChatFilterDisplayHook",
+   "name": "Chat Filter Display",
+   "keys": [],
+   "queries": [],
+   "anchors": [
+    "HeaderFooterRecyclerViewAdapter/addHeaderViewItemIfNeeded",
+    "HeaderFooterRecyclerViewAdapter/addFooterViewItemAtPositionIfNeeded"
+   ]
+  },
+  {
+   "group": "customization",
+   "class": "CustomDpiHook",
+   "name": "Custom DPI",
+   "keys": [],
+   "queries": [],
+   "anchors": []
+  },
+  {
+   "group": "customization",
+   "class": "CustomTimeHook",
+   "name": "Custom Timestamp",
+   "keys": [],
+   "queries": [
+    "waex_time_to_seconds_method"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "customization",
+   "class": "FilterItemsHook",
+   "name": "FilterItemsHook",
+   "keys": [
+    "custom_filters"
+   ],
+   "queries": [
+    "waex_pro_active",
+    "waex_filter_layout_listener"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "customization",
+   "class": "FloatingBottomBarHook",
+   "name": "Floating Bottom Bar",
+   "keys": [
+    "floating_bottom_bar"
+   ],
+   "queries": [
+    "waex_pro_active",
+    "waex_home_activity_class",
+    "waex_tab_frame_class"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "customization",
+   "class": "HideHomeTabsHook",
+   "name": "Hide Home Tabs",
+   "keys": [],
+   "queries": [],
+   "anchors": []
+  },
+  {
+   "group": "customization",
+   "class": "NativeFloatingNavigationHook",
+   "name": "Native Floating Navigation",
+   "keys": [
+    "native_floating_navigation",
+    "floating_bottom_bar"
+   ],
+   "queries": [],
+   "anchors": []
+  },
+  {
+   "group": "customization",
+   "class": "NewSettingsStyleHook",
+   "name": "New Settings Style",
+   "keys": [],
+   "queries": [
+    "waex_home_activity_class"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "customization",
+   "class": "OnlinePresenceIndicatorsHook",
+   "name": "Online Presence Indicators",
+   "keys": [
+    "dotonline",
+    "showonlinetext"
+   ],
+   "queries": [
+    "waex_conversation_row_fillers_v6",
+    "waex_presence_subscription_sender_v4"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "customization",
+   "class": "PropsOverrideHook",
+   "name": "Props Override",
+   "keys": [],
+   "queries": [
+    "waex_props_boolean_method",
+    "waex_props_integer_method",
+    "waex_props_float_method",
+    "waex_props_string_method"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "customization",
+   "class": "SeparateGroupsHook",
+   "name": "Separate Chats and Groups",
+   "keys": [
+    "separate_groups_tabs"
+   ],
+   "queries": [],
+   "anchors": []
+  },
+  {
+   "group": "customization",
+   "class": "StatusStyleHook",
+   "name": "Stories & Status Style",
+   "keys": [
+    "status_style"
+   ],
+   "queries": [
+    "waex_status_style_method"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "customization",
+   "class": "TextStatusComposerHook",
+   "name": "Custom colors for text status",
+   "keys": [],
+   "queries": [
+    "waex_text_status_composer_fragment_v2",
+    "waex_text_status_data_class_v3",
+    "waex_text_status_data_consumers_v3",
+    "waex_text_status_data_constructor_owners_v3",
+    "waex_text_status_data_producers_v3"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "homescreen",
+   "class": "ChatListCustomizationsHook",
+   "name": "Chat List Customizations",
+   "keys": [
+    "metaai",
+    "dotonline",
+    "showonlinetext"
+   ],
+   "queries": [
+    "waex_conversations_row_class"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "homescreen",
+   "class": "HomeScreenHeaderActionsHook",
+   "name": "Home Header Actions",
+   "keys": [
+    "hide_chats",
+    "ghostmode",
+    "freezelastseen",
+    "show_dndmode",
+    "restartbutton",
+    "open_wae",
+    "typearchive"
+   ],
+   "queries": [
+    "waex_home_activity_class"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "homescreen",
+   "class": "e",
+   "name": "e",
+   "keys": [
+    "ghostmode",
+    "freezelastseen",
+    "show_dndmode"
+   ],
+   "queries": [],
+   "anchors": []
+  },
+  {
+   "group": "media",
+   "class": "CallRecordingHook",
+   "name": "CallRecording",
+   "keys": [],
+   "queries": [],
+   "anchors": []
+  },
+  {
+   "group": "media",
+   "class": "DownloadViewOnceHook",
+   "name": "Download View Once",
+   "keys": [],
+   "queries": [
+    "waex_view_once_viewer_activity",
+    "waex_wa_view_once_media_menu_v1_"
+   ],
+   "anchors": [
+    "Android/media/com.whatsapp/WhatsApp/"
+   ]
+  },
+  {
+   "group": "media",
+   "class": "GalleryMediaExporter",
+   "name": "GalleryMediaExporter",
+   "keys": [],
+   "queries": [],
+   "anchors": [
+    "image/jpeg",
+    "image/png",
+    "image/gif",
+    "image/webp",
+    "video/quicktime",
+    "video/3gpp",
+    "video/3gpp2",
+    "video/mp4"
+   ]
+  },
+  {
+   "group": "media",
+   "class": "MediaPreviewHook",
+   "name": "Media Preview",
+   "keys": [
+    "media_preview"
+   ],
+   "queries": [],
+   "anchors": [
+    "image/webp",
+    "image/jpeg",
+    "image/png",
+    "video/mp4",
+    "audio/aac",
+    "audio/ogg",
+    "audio/wav",
+    "AES/CBC/PKCS5Padding"
+   ]
+  },
+  {
+   "group": "media",
+   "class": "MediaQualityBypassHook",
+   "name": "Media Quality Bypass",
+   "keys": [],
+   "queries": [
+    "waex_process_image_quality_class",
+    "waex_image_compress_quality",
+    "waex_video_fps_encoder"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "media",
+   "class": "ParallelDownloadingHook",
+   "name": "Parallel Downloading",
+   "keys": [],
+   "queries": [
+    "waex_tigon_media_download_response_method"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "media",
+   "class": "ProfilePhotoDownloadHook",
+   "name": "ProfilePhotoDownload",
+   "keys": [
+    "download_profile"
+   ],
+   "queries": [],
+   "anchors": [
+    "image/jpeg"
+   ]
+  },
+  {
+   "group": "media",
+   "class": "ProximitySensorHook",
+   "name": "Disable Proximity Sensor",
+   "keys": [],
+   "queries": [],
+   "anchors": []
+  },
+  {
+   "group": "media",
+   "class": "StatusDownloadHook",
+   "name": "Status Download",
+   "keys": [
+    "status_downloader"
+   ],
+   "queries": [
+    "waex_status_playback_contact_fragment",
+    "waex_status_playback_base_fragment",
+    "waex_status_seen_button"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "media",
+   "class": "StatusMediaExporter",
+   "name": "StatusMediaExporter",
+   "keys": [],
+   "queries": [],
+   "anchors": [
+    "audio/mp4",
+    "video/mp4",
+    "video/x-matroska",
+    "image/webp",
+    "image/png",
+    "image/jpeg",
+    "image/gif",
+    "audio/ogg",
+    "audio/mpeg",
+    "audio/aac"
+   ]
+  },
+  {
+   "group": "media",
+   "class": "VoiceDictationHook",
+   "name": "Voice Dictation Button",
+   "keys": [],
+   "queries": [
+    "waex_dictation",
+    "waex_dictation_pressed",
+    "waex_dictation.m4a"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "media",
+   "class": "VoiceNoteRowTranscriptHook",
+   "name": "Voice Note Transcript Button",
+   "keys": [],
+   "queries": [],
+   "anchors": []
+  },
+  {
+   "group": "media",
+   "class": "VoiceNoteTranscriptionHook",
+   "name": "Voice Note Transcription",
+   "keys": [
+    "voice_transcription"
+   ],
+   "queries": [
+    "waex_voice_note_path"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "media",
+   "class": "a",
+   "name": "a",
+   "keys": [],
+   "queries": [
+    "waex_voice_note_path"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "privacy",
+   "class": "AlwaysOnlineHook",
+   "name": "Always Online",
+   "keys": [],
+   "queries": [
+    "waex_always_online_transition_unavailable"
+   ],
+   "anchors": [
+    "presencestatemanager/startTransitionToUnavailable/new-state"
+   ]
+  },
+  {
+   "group": "privacy",
+   "class": "AntiDisappearingMessagesHook",
+   "name": "AntiDisappearingMessagesHook",
+   "keys": [
+    "antidisappearing"
+   ],
+   "queries": [
+    "waex_ephemeral_insert_content_values"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "privacy",
+   "class": "AntiRevokeHook",
+   "name": "Anti-Revoke",
+   "keys": [
+    "anti_revoke",
+    "preserve_own_revoke"
+   ],
+   "queries": [
+    "waex_original_key_id",
+    "waex_original_date",
+    "waex_original_color",
+    "waex_deleted_ts",
+    "waex_native_revoked_model_v2",
+    "waex_fmessage_class",
+    "waex_message_key_class",
+    "waex_status_to_message_mapper_v2",
+    "waex_wa_revoke_message_v1",
+    "waex_status_key_class_v3",
+    "waex_revoke_status_manager_v3",
+    "waex_status_playback_fragment_class_v3",
+    "waex_status_playback_refresh_subtitle_v2",
+    "waex_status_playback_view_class"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "privacy",
+   "class": "AntiViewOnceHook",
+   "name": "Anti-View Once",
+   "keys": [],
+   "queries": [
+    "waex_wa_view_once_setters_v1"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "privacy",
+   "class": "AutoNextStatusHook",
+   "name": "AutoNextStatusHook",
+   "keys": [],
+   "queries": [
+    "waex_status_playback_contact_fragment",
+    "waex_status_playback_run_next",
+    "waex_status_on_playback_finished"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "privacy",
+   "class": "BlueOnReplyHook",
+   "name": "Blue on Reply",
+   "keys": [],
+   "queries": [
+    "waex_explicit_chat_receipt_grant",
+    "waex_manual_chat_attempt",
+    "waex_pending_chat_receipt",
+    "waex_manual_status_seen",
+    "waex_send_read_receipt_job_class",
+    "waex_wa_job_manager_start_anchor",
+    "waex_blue_on_reply_send_e2e_job"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "privacy",
+   "class": "CallPrivacyHook",
+   "name": "Call Privacy",
+   "keys": [
+    "custom_privacy"
+   ],
+   "queries": [
+    "waex_voip_on_call_state_changed",
+    "waex_calls"
+   ],
+   "anchors": [
+    "voip/callStateChangedOnUIThread"
+   ]
+  },
+  {
+   "group": "privacy",
+   "class": "CustomPrivacyHook",
+   "name": "CustomPrivacyHook",
+   "keys": [
+    "custom_privacy"
+   ],
+   "queries": [
+    "waex_custom_privacy_tile"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "privacy",
+   "class": "DndModeHook",
+   "name": "Do Not Disturb (DND) Mode",
+   "keys": [],
+   "queries": [
+    "waex_wa_message_handler_start_v1",
+    "waex_wa_incoming_call_push_v1"
+   ],
+   "anchors": [
+    "MessageHandler/start"
+   ]
+  },
+  {
+   "group": "privacy",
+   "class": "FreezeLastSeenHook",
+   "name": "Freeze Last Seen",
+   "keys": [],
+   "queries": [
+    "waex_presence_set_available"
+   ],
+   "anchors": [
+    "presencestatemanager/setAvailable/new-state"
+   ]
+  },
+  {
+   "group": "privacy",
+   "class": "HideArchivedChatsHook",
+   "name": "Hide Archived Chats",
+   "keys": [],
+   "queries": [
+    "waex_archive_chat_view_class"
+   ],
+   "anchors": []
+  },
+  {
+   "group": "privacy",
+   "class": "HideChatsVaultHook",
+   "name": "Hide Locked Chats",
+   "keys": [
+    "hide_chats"
+   ],
+   "queries": [],
+   "anchors": []
+  },
+  {
+   "group": "privacy",
+   "class": "HideForwardedTagHook",
+   "name": "HideForwardedTagHook",
+   "keys": [],
+   "queries": [],
+   "anchors": [
+    "UserActions/userActionForwardMessage",
+    "UserActionsMessageForwarding/userActionForwardMessage"
+   ]
+  },
+  {
+   "group": "privacy",
+   "class": "HideReceiptsHook",
+   "name": "Hide Receipts",
+   "keys": [],
+   "queries": [
+    "waex_protocol_tree_node_class",
+    "waex_key_value_class",
+    "waex_shared_message_plaintext_v1",
+    "waex_send_read_receipt_job_class",
+    "waex_send_read_receipt_execution_v2",
+    "waex_receipt_node_generator",
+    "waex_delivery_anchor_",
+    "waex_on_dispatch_message_419",
+    "waex_wa_stanza_writer_v1",
+    "waex_wa_send_played_receipts_v1"
+   ],
+   "anchors": [
+    "ReadReceipts/sendDeliveryReadReceipt",
+    "ReadReceipts/sendDeliveryReceiptIfNotRetry"
+   ]
+  },
+  {
+   "group": "privacy",
+   "class": "LockedChatNotificationsHook",
+   "name": "Locked Chat Notifications",
+   "keys": [
+    "locked_chats_message_notifications"
+   ],
+   "queries": [],
+   "anchors": []
+  },
+  {
+   "group": "privacy",
+   "class": "LockedChatsEnhancerHook",
+   "name": "Locked Chats Enhancer",
+   "keys": [
+    "locked_chats_enhancer"
+   ],
+   "queries": [
+    "waex_contact_picker_data_sinks_v1",
+    "waex_locked_chats_notification_query",
+    "waex_locked_chats_query_list",
+    "waex_chat_cache_class"
+   ],
+   "anchors": [
+    "ContactPickerFragment/onContactsLoaded",
+    "ContactPickerFragment/onContactsFilterResult",
+    "ContactPickerFragment/onContactsLoadResult"
+   ]
+  },
+  {
+   "group": "privacy",
+   "class": "ScreenshotRestrictionBypassHook",
+   "name": "Bypass Screenshot Restriction",
+   "keys": [],
+   "queries": [],
+   "anchors": []
+  },
+  {
+   "group": "privacy",
+   "class": "TypingPrivacyHook",
+   "name": "Typing Privacy",
+   "keys": [],
+   "queries": [
+    "waex_handle_me_composing_method"
+   ],
+   "anchors": [
+    "HandleMeComposing/sendComposing"
+   ]
+  },
+  {
+   "group": "updates",
+   "class": "WhatsAppUpdateSheet",
+   "name": "WhatsAppUpdateSheet",
+   "keys": [],
+   "queries": [
+    "waex_prefs"
+   ],
+   "anchors": []
+  }
+ ],
+ "anchors": [
+  "AES/CBC/PKCS5Padding",
+  "Android/media/com.whatsapp/WhatsApp/",
+  "Chrome/117.0.5938.150",
+  "ContactPickerFragment/onContactsFilterResult",
+  "ContactPickerFragment/onContactsLoadResult",
+  "ContactPickerFragment/onContactsLoaded",
+  "ConversationPinHelper/trimExcessPinnedChats",
+  "FMessage/getSenderUserJid",
+  "FMessage/getSenderUserJid/key.id",
+  "HandleMeComposing/sendComposing",
+  "HeaderFooterRecyclerViewAdapter/addFooterViewItemAtPositionIfNeeded",
+  "HeaderFooterRecyclerViewAdapter/addHeaderViewItemIfNeeded",
+  "MessageHandler/start",
+  "PinChatHandler/setArchive",
+  "ReadReceipts/sendDeliveryReadReceipt",
+  "ReadReceipts/sendDeliveryReceiptIfNotRetry",
+  "UserActions/userActionForwardMessage",
+  "UserActionsMessageForwarding/userActionForwardMessage",
+  "audio/aac",
+  "audio/mp4",
+  "audio/mpeg",
+  "audio/ogg",
+  "audio/wav",
+  "databases/msgstore.db",
+  "databases/wa.db",
+  "image/gif",
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "presencestatemanager/setAvailable/new-state",
+  "presencestatemanager/startTransitionToUnavailable/new-state",
+  "upsertUserReceiptForMessage/INSERT_RECEIPT_USER",
+  "video/3gpp",
+  "video/3gpp2",
+  "video/mp4",
+  "video/quicktime",
+  "video/x-matroska",
+  "voip/callStateChangedOnUIThread"
+ ]
+}

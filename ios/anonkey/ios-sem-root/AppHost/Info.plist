@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Info.plist — app host AnonKey (SwiftUI, Xcode 15 / iOS 17+)
+  Bundle id: net.c2.anonkey
+  A extensão embutida usa net.c2.anonkey.teclado (prefixo do host + ".teclado").
+
+  Este é o Info.plist do TARGET DO APP (não da extensão). No Xcode, use
+  GENERATE_INFOPLIST_FILE = NO e INFOPLIST_FILE apontando para este arquivo,
+  ou copie as chaves para o Info.plist gerado.
+
+  ATS: NSAllowsArbitraryLoads=true libera http:// em desenvolvimento (C2 local
+  http://IP:8080/ingest). Em produção use https:// com certificado válido e
+  remova ou coloque false. A extensão tem o mesmo bloco no Info.plist dela.
+  NSLocalNetworkUsageDescription é exigido no iOS 14+ para acessar a rede local
+  (o sistema mostra o prompt de "Rede Local").
+-->
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>$(DEVELOPMENT_LANGUAGE)</string>
+    <key>CFBundleDisplayName</key>
+    <string>AnonKey</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleIdentifier</key>
+    <string>net.c2.anonkey</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>$(PRODUCT_NAME)</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>LSRequiresIPhoneOS</key>
+    <true/>
+
+    <key>UIApplicationSceneManifest</key>
+    <dict>
+        <key>UIApplicationSupportsMultipleScenes</key>
+        <false/>
+    </dict>
+    <key>UILaunchScreen</key>
+    <dict/>
+    <key>UIRequiredDeviceCapabilities</key>
+    <array>
+        <string>arm64</string>
+    </array>
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+    </array>
+
+    <!-- ==== ATS: http:// local só em dev; produção = HTTPS ==== -->
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsArbitraryLoads</key>
+        <true/>
+        <key>NSAllowsLocalNetworking</key>
+        <true/>
+    </dict>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>Conecta ao servidor de coleta AnonKey na rede local (Wi-Fi) para enviar o texto digitado no teclado.</string>
+</dict>
+</plist>

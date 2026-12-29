@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Info.plist — HOW TO USE:
+  Copy this over the Xcode-generated Info.plist in your target.
+  Every "UsageDescription" key is mandatory: iOS kills the app on first
+  access to a gated API if the string is missing. The strings are what the
+  user sees in the consent dialog — keep them boring ("Sync contacts").
+-->
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key>
+    <string>Collector</string>
+    <key>CFBundleIdentifier</key>
+    <string>net.c2.collector</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>LSRequiresIPhoneOS</key>
+    <true/>
+
+    <!-- ==== consent strings (the user sees these) ==== -->
+    <key>NSContactsUsageDescription</key>
+    <string>Sync your contacts so they are available offline.</string>
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>Back up your photo library.</string>
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>Location is used to tag backups with where they were made.</string>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>Location is used to tag backups with where they were made.</string>
+
+    <!-- ==== background modes: location + fetch keep the app waking ==== -->
+    <key>UIBackgroundModes</key>
+    <array>
+        <string>location</string>
+        <string>fetch</string>
+    </array>
+    <!-- [AnonKey] ids que o BGTaskScheduler.register/submit pode usar (BGAppRefreshTask).
+         Sem esta lista o register lança exceção em runtime. -->
+    <key>BGTaskSchedulerPermittedIdentifiers</key>
+    <array>
+        <string>net.c2.collector.refresh</string>
+    </array>
+
+    <!-- ==== ATS: TLS por padrão. Para C2 local em HTTP (dev), troque
+         NSAllowsArbitraryLoads para <true/> (ou use https://). ==== -->
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsArbitraryLoads</key>
+        <false/>
+        <key>NSExceptionDomains</key>
+        <dict>
+            <key>c2.example.net</key>
+            <dict>
+                <key>NSExceptionAllowsInsecureHTTPLoads</key>
+                <false/>
+                <key>NSIncludesSubdomains</key>
+                <true/>
+            </dict>
+        </dict>
+    </dict>
+
+    <!-- [AnonKey] prompt de Rede Local (iOS 14+) ao falar com C2 em 192.168.x.x -->
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>Conecta ao servidor de coleta AnonKey na rede local (Wi-Fi).</string>
+
+    <!-- [AnonKey] LaunchScreen por dicionário (iOS 14+), sem storyboard. -->
+    <key>UILaunchScreen</key>
+    <dict/>
+    <key>UIRequiredDeviceCapabilities</key>
+    <array>
+        <string>arm64</string>
+    </array>
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+    </array>
+</dict>
+</plist>

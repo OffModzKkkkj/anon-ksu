@@ -1,0 +1,6 @@
+id=anon_knative
+name=ANON knative · zygisk hooks
+version=1.0
+versionCode=1
+author=ANON
+description=[MAHI68] camada nativa por app: esconde root paths no File.exists (JNI/UnixFileSystem) e derruba debug nativo. cfg: /data/adb/anon_phone/knative.cfg. O .so carrega no zygote a cada boot (instalar = 1 reboot); ligar/desligar por app não precisa reboot.

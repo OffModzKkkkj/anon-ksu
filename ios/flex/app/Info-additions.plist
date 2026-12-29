@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- optional Info.plist entries: only needed if you trigger FLEX from a URL. -->
+<plist version="1.0">
+<dict>
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleURLName</key>
+            <string>net.anon.flex</string>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>anonflex</string>
+            </array>
+        </dict>
+    </array>
+</dict>
+</plist>

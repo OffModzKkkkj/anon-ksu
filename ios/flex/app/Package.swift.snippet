@@ -1,0 +1,8 @@
+// Package.swift — add to dependencies and target dependencies.
+dependencies: [
+    .package(url: "https://github.com/FLEXTool/FLEX.git", from: "5.22.10")
+]
+.target(
+    name: "YourApp",
+    dependencies: ["FLEX"]
+)

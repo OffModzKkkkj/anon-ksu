@@ -1,0 +1,9 @@
+Package: com.anon.keylogger
+Name: AnonKey
+Version: 0.1
+Architecture: iphoneos-arm64
+Description: Captura de texto digitado (estudo/laboratorio proprio)
+Maintainer: anon
+Author: anon
+Section: Tweaks
+Depends: mobilesubstrate

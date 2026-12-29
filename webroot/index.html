@@ -1,0 +1,1472 @@
+<!doctype html>
+<html lang="en" data-skin="glass" data-mode="advanced" data-density="cozy" data-radius="soft" data-fx="on" data-font="sans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05080c">
+<title>[MAHI68] ANON shell</title>
+<script>
+(function () {
+  try {
+    var d = document.documentElement, g = function (k) { return localStorage.getItem(k); };
+    var sk = g("anon_skin");
+    if (sk === "glass" || sk === "ios" || sk === "miuix" || sk === "amoled" || sk === "terminal") d.dataset.skin = sk;
+    var mo = g("anon_mode"); if (mo === "simple" || mo === "advanced") d.dataset.mode = mo;
+    var de = g("anon_density"); if (de === "cozy" || de === "compact") d.dataset.density = de;
+    var ra = g("anon_radius"); if (ra === "soft" || ra === "sharp" || ra === "round") d.dataset.radius = ra;
+    var fx = g("anon_fx"); if (fx === "on" || fx === "off") d.dataset.fx = fx;
+    var fo = g("anon_font"); if (fo === "sans" || fo === "mono" || fo === "serif") d.dataset.font = fo;
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="herotop">
+    <div class="mark">[MAHI68]</div>
+    <button id="mode-toggle" class="modepill" title="switch simple / advanced">advanced</button>
+  </div>
+  <h1 id="h-label">ANON</h1>
+  <p class="sig" id="h-sigil">depth holds. static dissolves. back to the work.</p>
+  <p class="htag" id="h-tag"></p>
+</header>
+
+<nav class="tabs" aria-label="sections">
+  <button data-tab="home" class="on">home</button>
+  <button data-tab="recon" data-lvl="adv">recon</button>
+  <button data-tab="creds" data-lvl="adv">creds</button>
+  <button data-tab="ios" data-lvl="adv">ios</button>
+  <button data-tab="pack" data-lvl="adv">pack</button>
+  <button data-tab="apps">apps</button>
+  <button data-tab="appmod" data-lvl="adv">appmod</button>
+  <button data-tab="brute" data-lvl="adv">brute</button>
+  <button data-tab="remote" data-lvl="adv">remote</button>
+  <button data-tab="exploit" data-lvl="adv">exploit</button>
+  <button data-tab="osint" data-lvl="adv">osint</button>
+  <button data-tab="llm" data-lvl="adv">llm</button>
+  <button data-tab="agents">agentes</button>
+  <button data-tab="guide">guide</button>
+  <button data-tab="modules">modules</button>
+  <button data-tab="theme">theme</button>
+  <button data-tab="shell" data-lvl="adv">shell</button>
+</nav>
+
+<main>
+
+<!-- ======================= HOME ======================= -->
+<section class="tab on" id="tab-home">
+  <div class="card tight">
+    <div class="status">
+      <div><span class="k">agent</span><span class="v" id="st-agent">…</span></div>
+      <div><span class="k">device</span><span class="v" id="st-device">…</span></div>
+      <div><span class="k">c2</span><span class="v" id="st-c2">…</span></div>
+      <div><span class="k">uid</span><span class="v" id="st-root">…</span></div>
+      <div><span class="k">shell</span><span class="v ok">mksh / toybox</span></div>
+      <div><span class="k">keylogger</span><span class="v" id="st-key">…</span></div>
+    </div>
+  </div>
+
+  <h2>quick presets</h2>
+  <div class="card tight">
+    <div class="presetgrid">
+      <button class="preset" data-preset="checkup"><b>checkup</b><span>health check — shows only what needs attention</span></button>
+      <button class="preset" data-preset="report"><b>report</b><span>save a device + security report file</span></button>
+      <button class="preset" data-preset="network"><b>network</b><span>links, connections and neighbor table</span></button>
+      <button class="preset" data-preset="apps"><b>my apps</b><span>list installed user apps and count</span></button>
+      <button class="preset" data-preset="modules"><b>modules</b><span>installed modules and their state</span></button>
+    </div>
+    <p class="hint" data-lvl="simple">simple mode — tap a card to run the common task. use the pill at the top to switch to <b>advanced</b> for the full toolbox.</p>
+  </div>
+
+  <div data-lvl="adv">
+  <h2>advanced presets</h2>
+  <div class="card">
+    <div class="grid">
+      <label>file (apk · so · xml · pcap · zip)
+        <input id="pr-file" placeholder="/sdcard/Download/sample.apk" autocomplete="off">
+      </label>
+      <label>query / id / filter
+        <input id="pr-q" placeholder="zygisk · zygisk_lsposed" autocomplete="off">
+      </label>
+    </div>
+    <div class="row" id="preset-adv">
+      <button data-preset="re-unpack">re unpack</button>
+      <button data-preset="re-audit">re audit</button>
+      <button data-preset="re-triage">re triage</button>
+      <button data-preset="re-secrets">re secrets</button>
+      <button data-preset="re-native">re native</button>
+      <button data-preset="re-hooks">re hooks</button>
+      <button data-preset="re-malware">re malware</button>
+      <button data-preset="re-rop">re rop</button>
+      <button data-preset="axml">axml decode</button>
+      <button data-preset="axml-attrs">axml attrs</button>
+      <button data-preset="pcap">pcap analyze</button>
+      <button data-preset="reg-search">registry search</button>
+      <button data-preset="reg-remote">registry remote</button>
+      <button data-preset="reg-pull">registry pull</button>
+      <button data-preset="mod-audit">module audit</button>
+      <button data-preset="lsp-catalog">lsposed catalog</button>
+      <button data-preset="checkup-full">full checkup</button>
+    </div>
+    <p class="hint">runs <code>tools/presets.sh run &lt;name&gt;</code> · file = apk/so/xml/pcap/zip · query = registry id, search term or pcap filter</p>
+  </div>
+  </div>
+
+  <h2>agent</h2>
+  <div class="card tight">
+    <div class="row">
+      <button id="btn-start" class="primary">start</button>
+      <button id="btn-stop">stop</button>
+      <button id="btn-restart">restart</button>
+      <button id="btn-refresh">refresh</button>
+    </div>
+  </div>
+
+  <h2>collect</h2>
+  <div class="card tight">
+    <div class="row">
+      <button id="btn-snap">collect now</button>
+      <button id="btn-shot">screenshot</button>
+      <button id="btn-keylog">keylogger on/off</button>
+      <button id="btn-log">show log</button>
+      <button id="btn-report">report</button>
+    </div>
+  </div>
+
+  <h2>config</h2>
+  <div class="card" data-lvl="adv">
+    <label>C2 host (laptop LAN IP[:port])
+      <input id="cfg-host" inputmode="decimal" placeholder="192.168.1.20:8080" autocomplete="off">
+    </label>
+    <label>token
+      <input id="cfg-token" placeholder="change-me" autocomplete="off">
+    </label>
+    <div class="row">
+      <button id="btn-save" class="primary">save</button>
+    </div>
+    <p class="hint">writes <code>/data/adb/anon.conf</code> · port defaults to 8080 · read by the C2 client and boot service</p>
+  </div>
+</section>
+
+<!-- ======================= RECON ======================= -->
+<section class="tab" id="tab-recon">
+  <h2>recon</h2>
+  <div class="card">
+    <div class="grid">
+      <label>host / cidr
+        <input id="t-host" placeholder="192.168.1.0/24" autocomplete="off">
+      </label>
+      <label>ports
+        <input id="t-ports" value="22,80,443,8080" placeholder="22,80,443,8000-8100" autocomplete="off">
+      </label>
+    </div>
+    <div class="row">
+      <button id="t-scan">scan</button>
+      <button id="t-ping">ping sweep</button>
+      <button id="t-dns">dns</button>
+      <button id="t-http">http</button>
+      <button id="t-banner">banner</button>
+    </div>
+  </div>
+
+  <h2>net</h2>
+  <div class="card tight">
+    <div class="row">
+      <button id="t-conns">connections</button>
+      <button id="t-arp">arp table</button>
+      <button id="t-iface">interfaces</button>
+      <button id="t-rules">iptables</button>
+    </div>
+  </div>
+
+  <h2>wifi</h2>
+  <div class="card tight">
+    <div class="row">
+      <button id="t-wscan">scan</button>
+      <button id="t-wstatus">status</button>
+      <button id="t-wpsk">psk dump</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CREDS ======================= -->
+<section class="tab" id="tab-creds">
+  <h2>cred data</h2>
+  <div class="card tight">
+    <div class="row">
+      <button id="t-sms">sms</button>
+      <button id="t-contacts">contacts</button>
+      <button id="t-calls">calllog</button>
+      <button id="t-accounts">accounts</button>
+      <button id="t-secrets">secrets</button>
+    </div>
+  </div>
+
+  <h2>payload generator</h2>
+  <div class="card">
+    <div class="grid">
+      <label>type
+        <select id="t-ptype">
+          <option value="bash">bash</option>
+          <option value="python">python</option>
+          <option value="nc">nc</option>
+          <option value="php">php</option>
+          <option value="powershell">powershell</option>
+          <option value="listener">listener</option>
+          <option value="msfvenom">msfvenom</option>
+        </select>
+      </label>
+      <label>lhost
+        <input id="t-lhost" placeholder="192.168.1.20" autocomplete="off">
+      </label>
+    </div>
+    <div class="grid">
+      <label>lport
+        <input id="t-lport" value="4444" placeholder="4444" autocomplete="off">
+      </label>
+    </div>
+    <div class="row">
+      <button id="t-gen">generate</button>
+    </div>
+  </div>
+
+  <h2>hash</h2>
+  <div class="card">
+    <div class="grid">
+      <label>hash
+        <input id="t-hash" placeholder="md5 / sha1 / sha256 hash" autocomplete="off">
+      </label>
+      <label>wordlist (opt)
+        <input id="t-wordlist" placeholder="/sdcard/wordlist.txt" autocomplete="off">
+      </label>
+    </div>
+    <div class="row">
+      <button id="t-crack">crack</button>
+      <button id="t-hashid">identify</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= IOS ======================= -->
+<section class="tab" id="tab-ios">
+  <h2>ios profile builder</h2>
+  <div class="card">
+    <div class="grid">
+      <label>profile type
+        <select id="i-type">
+          <option value="mdm">mdm (+root CA)</option>
+          <option value="full">full (all payloads)</option>
+          <option value="wifi">wifi</option>
+          <option value="restrictions">restrictions</option>
+          <option value="exchange">exchange</option>
+          <option value="mail">mail</option>
+          <option value="vpn">vpn</option>
+          <option value="webclip">webclip</option>
+        </select>
+      </label>
+      <label>organization
+        <input id="i-org" placeholder="Corp IT" autocomplete="off">
+      </label>
+    </div>
+    <div class="grid">
+      <input id="i-mdm" placeholder="mdm url https://mdm.example.net/enroll" autocomplete="off">
+      <input id="i-mail" placeholder="mail / exchange host imap.example.net" autocomplete="off">
+    </div>
+    <div class="grid">
+      <input id="i-vpn" placeholder="vpn host vpn.example.net" autocomplete="off">
+      <input id="i-clip" placeholder="webclip url https://login.example.net" autocomplete="off">
+    </div>
+    <div class="grid">
+      <input id="i-ssid" placeholder="wifi ssid CorpWiFi" autocomplete="off">
+      <input id="i-wpass" placeholder="wifi password" autocomplete="off">
+    </div>
+    <div class="grid">
+      <input id="i-ca" placeholder="root CA path or base64 DER (opt)" autocomplete="off">
+      <input id="i-label" placeholder="webclip label Login" autocomplete="off">
+    </div>
+    <div class="row">
+      <button id="i-build" class="primary">build .mobileconfig</button>
+    </div>
+    <p class="hint">writes <code>/sdcard/Download/anon-ios.mobileconfig</code></p>
+  </div>
+
+  <h2>ios phish page</h2>
+  <div class="card">
+    <div class="grid">
+      <label>page type
+        <select id="i-ptype">
+          <option value="icloud">icloud</option>
+          <option value="appleid">appleid</option>
+          <option value="mfa">mfa (2FA code)</option>
+          <option value="sso">sso (corporate)</option>
+        </select>
+      </label>
+      <label>post url
+        <input id="i-post" placeholder="http://C2:8080/ios/creds" autocomplete="off">
+      </label>
+    </div>
+    <div class="row">
+      <button id="i-phish" class="primary">build phish page</button>
+      <button id="i-c2fill">fill post from C2</button>
+      <button id="i-export">export xcode source</button>
+    </div>
+    <p class="hint">phish writes <code>/sdcard/Download/ios-phish/index.html</code> (posts JSON to /ios/creds) · export writes <code>Collector.swift</code> + <code>Info.plist</code> to <code>/sdcard/Download/anon-ios-src</code> for an Xcode build.</p>
+  </div>
+
+  <h2>ios flex · runtime explorer</h2>
+  <div class="card">
+    <p class="hint">FLEX (Flipboard Explorer) — inspect views, heap objects, classes, NSUserDefaults, sandbox files, logs and network inside a running iOS app. triggers inside the app: shake · three-finger triple-tap.</p>
+    <div class="grid">
+      <label>bundle id (blank = every UIKit app)
+        <input id="fx-bundle" placeholder="com.example.app" autocomplete="off">
+      </label>
+      <label>tweak scheme
+        <select id="fx-scheme">
+          <option value="rootless">rootless (Dopamine / palera1n)</option>
+          <option value="rootful">rootful (unc0ver / Taurine)</option>
+          <option value="roothide">roothide</option>
+        </select>
+      </label>
+    </div>
+    <div class="grid">
+      <input id="fx-ipa" placeholder="decrypted ipa path /sdcard/Download/app-decrypted.ipa" autocomplete="off">
+      <input id="fx-dylib" placeholder="dylib name FLEXAnon.dylib" autocomplete="off">
+    </div>
+    <div class="row">
+      <button id="fx-tweak" class="primary">stage tweak</button>
+      <button id="fx-app">stage xcode app</button>
+      <button id="fx-inject">stage inject</button>
+    </div>
+    <div class="row">
+      <button id="fx-list">modes</button>
+      <button id="fx-info">flex info</button>
+      <button id="fx-fetch">fetch flex src</button>
+    </div>
+    <p class="hint">writes <code>/sdcard/Download/anon-flex-tweak</code> (Theos: FlexAnon) · <code>anon-flex-app</code> (AnonFlex.swift + Podfile/SPM) · <code>anon-flex-inject</code> (build-dylib.sh + inject-flex.sh for host). build steps need Theos/Xcode on a PC.</p>
+  </div>
+
+  <h2>ios grab · pegar do iPhone</h2>
+  <div class="card">
+    <div class="grid">
+      <label>porta do httpd
+        <input id="ig-port" value="8089" inputmode="numeric" autocomplete="off">
+      </label>
+    </div>
+    <div class="row">
+      <button id="ig-kit" class="primary">stage ios kit</button>
+      <button id="ig-serve">serve kit (http)</button>
+      <button id="ig-stop">stop</button>
+      <button id="ig-status">status</button>
+    </div>
+    <div class="row">
+      <button id="ig-caps">captures</button>
+      <button id="ig-pull">pull from c2</button>
+      <button id="ig-open">open on phone</button>
+    </div>
+    <p class="hint">kit em <code>/sdcard/Download/ios-kit</code> · o iPhone na mesma Wi-Fi abre <code>http://phone:8089/</code> → profile.mobileconfig, ios-phish, Collector.swift, FLEX · posts do phish/collector caem em <code>ios-kit/loot/</code> via <code>/cgi-bin/ios-creds</code>, <code>/cgi-bin/ios-enroll</code>, <code>/cgi-bin/ingest</code>.</p>
+  </div>
+</section>
+
+<!-- ======================= PACK ======================= -->
+<section class="tab" id="tab-pack">
+  <h2>github pack</h2>
+  <div class="card">
+    <div class="grid">
+      <label>host / domain / url
+        <input id="g-host" placeholder="192.168.1.10 or example.com" autocomplete="off">
+      </label>
+      <label>ports
+        <input id="g-ports" value="22,80,443,445,8080" placeholder="22,80,443" autocomplete="off">
+      </label>
+    </div>
+    <div class="row">
+      <button id="g-nmap">nmap</button>
+      <button id="g-httpx">httpx</button>
+      <button id="g-curl">curl</button>
+      <button id="g-gobuster">gobuster</button>
+      <button id="g-ffuf">ffuf</button>
+      <button id="g-katana">katana</button>
+      <button id="g-nuclei">nuclei</button>
+      <button id="g-templates">nuclei templates</button>
+    </div>
+    <div class="row">
+      <button id="g-subfinder">subfinder</button>
+      <button id="g-dnsx">dnsx</button>
+      <button id="g-gobusterdns">gobuster dns</button>
+      <button id="g-list">list pack</button>
+    </div>
+    <p class="hint">big binaries are gz — first call inflates to <code>/data/local/tmp/anon-bin</code></p>
+  </div>
+
+  <h2>sqlite</h2>
+  <div class="card">
+    <div class="grid">
+      <label>db path
+        <input id="g-db" placeholder="/data/data/.../databases/msgstore.db" autocomplete="off">
+      </label>
+      <label>sql
+        <input id="g-sql" placeholder="select * from ... limit 20" autocomplete="off">
+      </label>
+    </div>
+    <div class="row">
+      <button id="g-sqlite">sqlite query</button>
+    </div>
+  </div>
+
+  <h2>tcpdump</h2>
+  <div class="card">
+    <div class="grid">
+      <label>interface
+        <input id="g-iface" value="wlan0" placeholder="wlan0" autocomplete="off">
+      </label>
+    </div>
+    <div class="row">
+      <button id="g-tcd-on">tcpdump on</button>
+      <button id="g-tcd-off">tcpdump off</button>
+      <button id="g-tcd-log">tcpdump log</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= APPS ======================= -->
+<section class="tab" id="tab-apps">
+  <h2>apps manager</h2>
+  <div class="card">
+    <div class="grid">
+      <label>package
+        <input id="a-pkg" placeholder="com.whatsapp" autocomplete="off">
+      </label>
+      <label>apk path (install)
+        <input id="a-apk" value="/sdcard/Download/foo.apk" placeholder="/sdcard/Download/foo.apk" autocomplete="off">
+      </label>
+    </div>
+    <div class="row">
+      <button id="a-list">3rd-party</button>
+      <button id="a-all">all</button>
+      <button id="a-hack">hacking apps</button>
+      <button id="a-search">search</button>
+      <button id="a-running">running</button>
+    </div>
+    <div class="row">
+      <button id="a-info">info</button>
+      <button id="a-perms">permissions</button>
+      <button id="a-path">pull apk</button>
+      <button id="a-launch">launch</button>
+      <button id="a-stop">force-stop</button>
+    </div>
+    <div class="row">
+      <button id="a-clear">clear data</button>
+      <button id="a-disable">disable</button>
+      <button id="a-enable">enable</button>
+      <button id="a-uninstall">uninstall (user 0)</button>
+      <button id="a-install">install apk</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= APPMOD ======================= -->
+<section class="tab" id="tab-appmod">
+  <h2>paid unlock · root prefs</h2>
+  <div class="card">
+    <div class="grid">
+      <label>package
+        <input id="am-pkg" placeholder="com.example.app" autocomplete="off">
+      </label>
+      <label>apk path
+        <input id="am-apk" placeholder="/sdcard/Download/apk/com.example.app.apk" autocomplete="off">
+      </label>
+    </div>
+    <div class="row">
+      <button id="am-scan">scan flags</button>
+      <button id="am-prefs">dump prefs</button>
+      <button id="am-unlock" class="primary">unlock premium</button>
+    </div>
+    <div class="row">
+      <button id="am-revanced">revanced / patchers</button>
+      <button id="am-pull">pull apk</button>
+      <button id="am-badging">aapt badging</button>
+      <button id="am-perms">aapt permissions</button>
+    </div>
+  </div>
+
+  <h2>revanced presets · any app</h2>
+  <div class="card">
+    <div class="grid">
+      <label>preset
+        <select id="rv-preset">
+          <option value="generic" data-pkg="">generic (any app)</option>
+          <option value="youtube" data-pkg="com.google.android.youtube">YouTube</option>
+          <option value="youtube-music" data-pkg="com.google.android.apps.youtube.music">YouTube Music</option>
+          <option value="reddit" data-pkg="com.reddit.frontpage">Reddit</option>
+          <option value="x" data-pkg="com.twitter.android">X (Twitter)</option>
+          <option value="instagram" data-pkg="com.instagram.android">Instagram</option>
+          <option value="tiktok" data-pkg="com.zhiliaoapp.musically">TikTok</option>
+          <option value="twitch" data-pkg="tv.twitch.android.app">Twitch</option>
+          <option value="spotify" data-pkg="com.spotify.music">Spotify</option>
+          <option value="soundcloud" data-pkg="com.soundcloud.android">SoundCloud</option>
+          <option value="tumblr" data-pkg="com.tumblr">Tumblr</option>
+          <option value="photomath" data-pkg="com.microblink.photomath">Photomath</option>
+          <option value="nova" data-pkg="com.teslacoilsw.launcher">Nova Launcher</option>
+          <option value="pixiv" data-pkg="jp.pxv.android">Pixiv</option>
+          <option value="bandcamp" data-pkg="com.bandcamp.android">Bandcamp</option>
+        </select>
+      </label>
+      <label>package (blank = preset package)
+        <input id="rv-pkg" placeholder="com.example.anything" autocomplete="off">
+      </label>
+    </div>
+    <div class="grid">
+      <input id="rv-patches" placeholder="extra patches: Remove ads,Unlock premium" autocomplete="off">
+      <input id="rv-options" placeholder="options: Patch=key=value;Patch2=k=v" autocomplete="off">
+    </div>
+    <div class="grid">
+      <label>patched apk (for module build)
+        <input id="rv-apk" placeholder="/sdcard/Download/youtube-revanced.apk" autocomplete="off">
+      </label>
+    </div>
+    <div class="row">
+      <button id="rv-list">presets</button>
+      <button id="rv-show">show preset</button>
+      <button id="rv-write">write PC preset</button>
+    </div>
+    <div class="row">
+      <button id="rv-module" class="primary">build revanced module</button>
+      <button id="rv-modules">built modules</button>
+    </div>
+    <p class="hint">PC preset → <code>/sdcard/Download/revanced-presets</code> (json + CLI patch script) · module build → KernelSU module dir <code>/data/adb/modules/anon_rev_&lt;pkg&gt;</code> that bind-mounts the patched apk at boot · reboot to apply</p>
+  </div>
+
+  <h2>xposed modules · lsposed RE</h2>
+  <div class="card">
+    <div class="grid">
+      <label>apk path
+        <input id="xp-apk" placeholder="/sdcard/Download/module.apk" autocomplete="off">
+      </label>
+      <label>module package / repo
+        <input id="xp-pkg" placeholder="com.example.xposedmod" autocomplete="off">
+      </label>
+    </div>
+    <label>search Xposed-Modules-Repo
+      <input id="xp-query" placeholder="adblock · fake wifi · gravity" autocomplete="off">
+    </label>
+    <div class="row">
+      <button id="xp-modules" class="primary">installed xposed</button>
+      <button id="xp-inspect">inspect apk</button>
+      <button id="xp-search">search</button>
+    </div>
+    <div class="row">
+      <button id="xp-info">repo info</button>
+      <button id="xp-pull">pull apk</button>
+      <button id="xp-help">help</button>
+    </div>
+    <p class="hint">inspect reads manifest meta (<code>xposedmodule</code>, description, minversion, scope), <code>assets/xposed_init</code>, <code>META-INF/xposed/*</code> (libxposed), dex app classes + hook markers · <b>installed xposed</b> scans 3rd-party apps (package field = optional filter) · search/info/pull use GitHub <code>Xposed-Modules-Repo</code> with bundled curl+jq+aapt+unzip+strings</p>
+  </div>
+
+  <h2>reverse engineering · decompile + apk/elf</h2>
+  <div class="card">
+    <div class="grid">
+      <label>file (apk · dex · jar · class · so · bin · xml · pcap)
+        <input id="re-file" placeholder="/sdcard/Download/sample.apk" autocomplete="off">
+      </label>
+      <label>output dir (java/smali · blank = auto)
+        <input id="re-out" placeholder="/sdcard/Download/re" autocomplete="off">
+      </label>
+    </div>
+    <div class="grid">
+      <label>pattern (filter · symbol · grep regex)
+        <input id="re-pat" placeholder="hook / libxposed / adblock" autocomplete="off">
+      </label>
+      <label>hex offset
+        <input id="re-off" placeholder="0" autocomplete="off">
+      </label>
+      <label>hex length
+        <input id="re-len" placeholder="128" autocomplete="off">
+      </label>
+    </div>
+    <div class="grid">
+      <label>mode / preset (uses file + pattern + output dir)
+        <select id="re-mode">
+          <option value="">— pick a mode —</option>
+          <option value="audit">audit — full report</option>
+          <option value="flags">flags — manifest security flags</option>
+          <option value="components">components — exported activities/services/providers/receivers</option>
+          <option value="dex">dex — header ids/classes/sizes</option>
+          <option value="permissions">permissions — used/defined</option>
+          <option value="resources">resources — resource table (pattern filters)</option>
+          <option value="disasm">disasm — dexdump -d (pattern = class, out = full file)</option>
+          <option value="secrets">secrets — keys/tokens/emails/ips/blobs</option>
+          <option value="endpoints">endpoints — urls/hosts/ips/emails + counts</option>
+          <option value="decode">decode — base64 + hex printable strings</option>
+          <option value="callgraph">callgraph — garlic call/string graph CSVs (out = dir)</option>
+          <option value="native">native — per-lib NEEDED/JNI/imports/indicators</option>
+          <option value="entropy">entropy — Shannon bits/byte (packer hint)</option>
+          <option value="scan">scan — bulk apk triage (file = dir, pattern filters)</option>
+          <option value="xref">xref — dex cross-refs (pattern = string/class/method/field, len = max)</option>
+          <option value="harden">harden — ELF NX/RELRO/BIND_NOW/canary/fortify</option>
+          <option value="funcs">funcs — defined function symbols (pattern filter, len = max)</option>
+          <option value="imports">imports — undefined imported symbols (pattern filter, len = max)</option>
+          <option value="disarm">disarm — arm64 disasm (pattern = symbol or 0xaddr, len = count)</option>
+          <option value="gadgets">gadgets — ret-terminated ROP gadgets (pattern filter, len = max)</option>
+          <option value="axml">axml — binary AndroidManifest decode (file = manifest.xml or apk)</option>
+          <option value="axml-attrs">axml-attrs — typed manifest attributes (pattern = element filter)</option>
+          <option value="pcap">pcap — capture analysis flows/dns/http/tls/creds (len = max, pattern = filter)</option>
+          <option value="preset:unpack">preset unpack — info+apk+manifest+classes+java+smali</option>
+          <option value="preset:audit">preset audit — full report</option>
+          <option value="preset:triage">preset triage — flags+components+permissions+resources+dex</option>
+          <option value="preset:secrets">preset secrets — secrets + endpoints</option>
+          <option value="preset:native">preset native — native lib analysis</option>
+          <option value="preset:hooks">preset hooks — xposed smali + hook sites</option>
+          <option value="preset:malware">preset malware — audit + entropy + decode</option>
+          <option value="preset:rop">preset rop — harden + imports + gadgets (.so/bin)</option>
+        </select>
+      </label>
+    </div>
+    <div class="row">
+      <button id="re-mode-run" class="primary">run mode / preset</button>
+      <button id="re-presets">list presets</button>
+    </div>
+    <div class="row">
+      <button id="re-info" class="primary">info</button>
+      <button id="re-apk">apk summary</button>
+      <button id="re-manifest">manifest</button>
+      <button id="re-list">zip list</button>
+    </div>
+    <div class="row">
+      <button id="re-java">decompile java</button>
+      <button id="re-smali">decompile smali</button>
+      <button id="re-classes">classes</button>
+      <button id="re-elf">elf / .so</button>
+    </div>
+    <div class="row">
+      <button id="re-strings">strings</button>
+      <button id="re-grep">grep output</button>
+      <button id="re-hex">hex dump</button>
+      <button id="re-help">help</button>
+    </div>
+    <p class="hint">bundled static <code>garlic</code> decompiles apk/dex/jar/class to java or smali (and <b>callgraph</b> writes call/string graph CSVs) · <b>classes</b> lists dex descriptors via dexdump · <b>disasm</b> prints dexdump -d class blocks (pattern = class filter, out = full file) · <b>elf</b> prints readelf header/dynamic/symbols + strings · <b>manifest</b>/<b>list</b>/<b>strings</b>/<b>resources</b>/<b>components</b> use pattern as filter · <b>grep output</b>/<b>scan</b> treat the file field as a directory · <b>hex</b> uses offset/length (default 0/128) · modes: audit, flags, dex, secrets, endpoints, decode, native, entropy, permissions; presets: unpack, audit, triage, secrets, native, hooks, malware · CLI: <code>sh tools/re.sh help</code></p>
+  </div>
+
+  <h2>zipalign</h2>
+  <div class="card">
+    <div class="grid">
+      <label>in apk
+        <input id="am-zin" placeholder="in.apk" autocomplete="off">
+      </label>
+      <label>out apk
+        <input id="am-zout" placeholder="out.apk" autocomplete="off">
+      </label>
+    </div>
+    <div class="row">
+      <button id="am-zipalign">zipalign 4</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= BRUTE ======================= -->
+<section class="tab" id="tab-brute">
+  <h2>brute modes</h2>
+  <div class="card">
+    <div class="grid">
+      <label>mode
+        <select id="b-mode">
+          <option value="http-basic">http-basic</option>
+          <option value="http-form">http-form</option>
+          <option value="ftp">ftp</option>
+          <option value="sftp">sftp (ssh)</option>
+          <option value="imap">imap</option>
+          <option value="pop3">pop3</option>
+          <option value="redis">redis</option>
+        </select>
+      </label>
+      <label>target (url / host)
+        <input id="b-target" placeholder="http://192.168.1.10 or 192.168.1.10" autocomplete="off">
+      </label>
+    </div>
+    <div class="grid">
+      <label>port (blank = default)
+        <input id="b-port" placeholder="21 / 22 / 143 / 110 / 6379" autocomplete="off">
+      </label>
+      <label>jobs
+        <input id="b-jobs" value="16" autocomplete="off">
+      </label>
+    </div>
+    <div class="grid">
+      <label>user field (http-form)
+        <input id="b-uf" placeholder="username" autocomplete="off">
+      </label>
+      <label>pass field (http-form)
+        <input id="b-pf" placeholder="password" autocomplete="off">
+      </label>
+    </div>
+    <div class="grid">
+      <label>fail marker (http-form failed login text)
+        <input id="b-fail" placeholder="Invalid credentials" autocomplete="off">
+      </label>
+    </div>
+    <div class="grid">
+      <label>userlist (blank = share/users.txt)
+        <input id="b-ul" placeholder="/sdcard/users.txt" autocomplete="off">
+      </label>
+      <label>passlist (blank = share/pass_top1000.txt)
+        <input id="b-pl" placeholder="/sdcard/pass.txt" autocomplete="off">
+      </label>
+    </div>
+    <div class="row">
+      <button id="b-wordlists">wordlists</button>
+      <button id="b-start" class="primary">start brute</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= REMOTE ======================= -->
+<section class="tab" id="tab-remote">
+  <h2>c2</h2>
+  <div class="card tight">
+    <div class="row">
+      <button id="r-status">c2 status</button>
+      <button id="r-devices">devices</button>
+      <button id="r-loot">loot</button>
+      <button id="r-results">results</button>
+      <button id="r-ios">ios captures</button>
+    </div>
+  </div>
+
+  <h2>queue command</h2>
+  <div class="card">
+    <div class="grid">
+      <label>device id (blank = this phone)
+        <input id="r-device" placeholder="device id" autocomplete="off">
+      </label>
+      <label>command
+        <input id="r-cmd" placeholder="@snapshot | @screenshot | id" autocomplete="off">
+      </label>
+    </div>
+    <div class="row">
+      <button id="r-queue" class="primary">queue</button>
+      <button id="r-q-snap">@snapshot</button>
+      <button id="r-q-shot">@screenshot</button>
+      <button id="r-q-id">id</button>
+      <button id="r-q-apps">3rd-party apps</button>
+    </div>
+  </div>
+
+  <h2>shell listener · ncat</h2>
+  <div class="card">
+    <div class="grid">
+      <label>listen port
+        <input id="r-port" value="4444" placeholder="listen port" autocomplete="off">
+      </label>
+      <label>connect host
+        <input id="r-rhost" placeholder="192.168.1.20" autocomplete="off">
+      </label>
+    </div>
+    <div class="grid">
+      <label>connect port
+        <input id="r-rport" value="4444" placeholder="connect port" autocomplete="off">
+      </label>
+    </div>
+    <div class="row">
+      <button id="r-listen">listen shell</button>
+      <button id="r-listen-stop">stop listener</button>
+      <button id="r-connect">connect shell out</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= EXPLOIT ======================= -->
+<section class="tab" id="tab-exploit">
+  <h2>privesc recon</h2>
+  <div class="card tight">
+    <div class="row">
+      <button id="e-check">check</button>
+      <button id="e-matrix">cve matrix</button>
+      <button id="e-list">bundled list</button>
+      <button id="e-local">local root try</button>
+    </div>
+  </div>
+
+  <h2>adb host · other phones</h2>
+  <div class="card">
+    <div class="grid">
+      <label>serial (blank = any / first)
+        <input id="e-serial" placeholder="serial" autocomplete="off">
+      </label>
+      <label>wireless host:port
+        <input id="e-connhost" placeholder="192.168.1.50:5555" autocomplete="off">
+      </label>
+    </div>
+    <div class="row">
+      <button id="e-devices">adb devices</button>
+      <button id="e-connect">adb connect</button>
+      <button id="e-mtk" class="primary">mtk-su root (cve-2020-0069)</button>
+    </div>
+    <div class="grid">
+      <label>adb shell command
+        <input id="e-shellcmd" placeholder="getprop ro.product.model" autocomplete="off">
+      </label>
+    </div>
+    <div class="row">
+      <button id="e-shell">adb shell</button>
+    </div>
+  </div>
+
+  <h2>zygote inject · cve-2024-31317</h2>
+  <div class="card">
+    <label>command to run as system uid
+      <input id="e-invoke" value="id > /data/local/tmp/anon_zygote.txt" placeholder="command to run as system uid" autocomplete="off">
+    </label>
+    <div class="row">
+      <button id="e-zygote">run (auto v11/v12)</button>
+      <button id="e-z11">force v11 payload</button>
+      <button id="e-z12">force v12 payload</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= OSINT ======================= -->
+<section class="tab" id="tab-osint">
+  <h2>brazilian docs · check · generate · complete</h2>
+  <div class="card">
+    <div class="grid">
+      <label>document type
+        <select id="os-type">
+          <option value="cpf">CPF (11)</option>
+          <option value="cnpj">CNPJ (14 · numeric or alphanumeric)</option>
+          <option value="pis">PIS / NIS / PASEP (11)</option>
+          <option value="cnh">CNH (11)</option>
+          <option value="titulo">Título de Eleitor (12)</option>
+          <option value="cns">CNS / SUS (15)</option>
+          <option value="renavam">RENAVAM (11)</option>
+          <option value="placa">Placa (7)</option>
+        </select>
+      </label>
+      <label>number or mask (? unknown digit · * digit/letter)
+        <input id="os-num" placeholder="529.982.247-25 · 529.982.24?-??" autocomplete="off">
+      </label>
+    </div>
+    <div class="row">
+      <button id="os-check" class="primary">check</button>
+      <button id="os-mask">mask</button>
+      <button id="os-crack">crack mask</button>
+      <button id="os-gen">generate</button>
+      <button id="os-genalpha">generate CNPJ α</button>
+    </div>
+    <p class="hint"><code>?</code> = unknown digit · <code>*</code> = unknown digit or letter (CNPJ / placa). <b>crack</b> lists every valid completion of the mask (cap <code>OSINT_MAX</code>, default 500000 — narrow the mask if it hits the cap). <b>generate CNPJ α</b> makes a 12-position alphanumeric CNPJ (Receita 2026) with valid check digits. Offline math only — no network, no owner lookup for CPF.</p>
+  </div>
+
+  <h2>cnpj · public registry lookup</h2>
+  <div class="card">
+    <label>cnpj
+      <input id="os-cnpj" placeholder="11.222.333/0001-81" autocomplete="off">
+    </label>
+    <div class="row">
+      <button id="os-lookup" class="primary">lookup cnpj</button>
+    </div>
+    <p class="hint">BrasilAPI → ReceitaWS fallback: razão social, nome fantasia, situação, abertura, natureza jurídica, porte, capital social, CNAE, endereço, telefone, email and QSA members. Public registry data; a valid check digit is verified before the call.</p>
+  </div>
+
+  <h2>cep · ddd · phone</h2>
+  <div class="card">
+    <div class="grid">
+      <label>cep
+        <input id="os-cep" placeholder="01310-100" autocomplete="off">
+      </label>
+      <label>ddd (blank = full table)
+        <input id="os-ddd" placeholder="11" autocomplete="off">
+      </label>
+    </div>
+    <div class="row">
+      <button id="os-cepbtn">lookup cep</button>
+      <button id="os-dddbtn">show ddd</button>
+    </div>
+    <div class="grid">
+      <label>phone (with or without +55)
+        <input id="os-phone" placeholder="+55 (11) 91234-5678" autocomplete="off">
+      </label>
+    </div>
+    <div class="row">
+      <button id="os-phonebtn">parse phone</button>
+    </div>
+    <p class="hint">cep: BrasilAPI → ViaCEP (logradouro, bairro, cidade/UF, IBGE, DDD, timezone, coords). ddd: 67 DDD codes → state + principal city, from the bundled table. phone: strips +55, checks DDD in table, classifies mobile (9xxxxxxxx) vs landline, prints E.164.</p>
+  </div>
+
+  <h2>email · user · domain · ip</h2>
+  <div class="card">
+    <div class="grid">
+      <label>email
+        <input id="os-email" placeholder="name@example.com" autocomplete="off">
+      </label>
+      <label>username / nickname
+        <input id="os-user" placeholder="torvalds" autocomplete="off">
+      </label>
+    </div>
+    <div class="row">
+      <button id="os-emailbtn">email check</button>
+      <button id="os-userbtn">username scan</button>
+    </div>
+    <div class="grid">
+      <label>domain
+        <input id="os-domain" placeholder="example.com" autocomplete="off">
+      </label>
+      <label>ip
+        <input id="os-ip" placeholder="8.8.8.8" autocomplete="off">
+      </label>
+    </div>
+    <div class="row">
+      <button id="os-domainbtn">dns + rdap</button>
+      <button id="os-ipbtn">geo + rdap</button>
+    </div>
+    <p class="hint">email: syntax + bundled disposable-domain list + MX via DoH + gravatar md5 check. user: public profile checks on GitHub, GitLab, Reddit, Hacker News, Keybase, dev.to, Docker Hub, Telegram (some sites rate-limit or hide — the row says which). domain: A / AAAA / MX / NS / TXT via DNS-over-HTTPS (dns.google) + RDAP registrar/events/nameservers. ip: ipwho.is geo/ASN + RDAP network range.</p>
+  </div>
+
+  <h2>extract · pull docs from text</h2>
+  <div class="card">
+    <label>paste text (messages, logs, dumps)
+      <textarea id="os-text" rows="5" placeholder="Fulano 529.982.247-25, empresa 12.ABC.345/01DE-35, foo@example.com, (11) 91234-5678"></textarea>
+    </label>
+    <div class="row">
+      <button id="os-extract" class="primary">extract + validate</button>
+    </div>
+    <p class="hint">finds formatted and raw CPF/CNPJ (numeric + alphanumeric), validates check digits, pulls emails (lowercased, unique) and Brazilian phones (DDD table + mobile/landline). Writes the pasted text to <code>/data/local/tmp/anon_osint.txt</code> before scanning.</p>
+  </div>
+
+  <h2>google dorks · doxxing</h2>
+  <div class="card">
+    <div class="grid">
+      <label>target (email · phone · cpf · cnpj · user · name · domain · ip)
+        <input id="d-target" placeholder="nome, user, email, telefone, CPF..." autocomplete="off">
+      </label>
+      <label>type
+        <select id="d-type">
+          <option value="auto">auto</option>
+          <option value="user">user</option>
+          <option value="name">name</option>
+          <option value="email">email</option>
+          <option value="phone">phone</option>
+          <option value="cpf">cpf</option>
+          <option value="cnpj">cnpj</option>
+          <option value="domain">domain</option>
+          <option value="ip">ip</option>
+          <option value="org">org</option>
+          <option value="plate">plate</option>
+        </select>
+      </label>
+    </div>
+    <div class="row">
+      <button id="d-gen" class="primary">gen dorks</button>
+      <button id="d-ai">gen + ia</button>
+      <button id="d-search">web search</button>
+      <button id="d-open">open google</button>
+    </div>
+    <div class="row">
+      <button id="d-doxx" class="primary">doxx (report)</button>
+      <button id="d-doxx-open">doxx + abrir 3 dorks</button>
+    </div>
+    <p class="hint">templates + IA local (SmolLM2) · <b>web search</b> usa Bing (títulos + links) · <b>doxx</b> junta dorks + resultados + <code>osint.sh</code> em <code>/sdcard/Download/anon-doxx-&lt;slug&gt;-&lt;ts&gt;.md</code>.</p>
+  </div>
+</section>
+
+<!-- ======================= LLM ======================= -->
+<section class="tab" id="tab-llm">
+  <h2>offline llm agent</h2>
+  <div class="card tight">
+    <div class="status">
+      <div><span class="k">llm</span><span class="v" id="llm-state">…</span></div>
+      <div><span class="k">network</span><span class="v ok">offline</span></div>
+      <div><span class="k">model</span><span class="v">SmolLM2-135M Q4_K_M</span></div>
+      <div><span class="k">table</span><span class="v">android intents · en + pt</span></div>
+      <div><span class="k">functions</span><span class="v">cmd · explain</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="switchrow">
+      <div>
+        <div class="st1">offline agent</div>
+        <div class="st2">switch writes <code>export ANON_LLM=1|0</code> to /data/adb/anon.conf · off = both functions refuse</div>
+      </div>
+      <button id="llm-toggle" class="switch on" role="switch" aria-checked="true" aria-label="toggle offline llm"><span class="knob"></span></button>
+    </div>
+    <div class="row">
+      <button id="llm-status">status</button>
+    </div>
+  </div>
+
+  <h2>1 · cmd — task to shell command</h2>
+  <div class="card">
+    <label>task
+      <input id="llm-req" placeholder="show battery level / list installed packages / turn on wifi" autocomplete="off">
+    </label>
+    <div class="row">
+      <button id="llm-cmd" class="primary">cmd</button>
+    </div>
+    <p class="hint">table answers common Android tasks exactly and instantly (English + Portuguese); anything outside goes to the local model and is validated before printing. output is a suggestion — copy into shell to run.</p>
+  </div>
+
+  <h2>2 · explain — command to words</h2>
+  <div class="card">
+    <label>command or text
+      <input id="llm-txt" placeholder="nmap -sV 192.168.1.1" autocomplete="off">
+    </label>
+    <div class="row">
+      <button id="llm-explain" class="primary">explain</button>
+    </div>
+    <p class="hint">table explains ~60 common commands and flags; unknown commands go to the local model.</p>
+  </div>
+</section>
+
+<!-- ======================= GUIDE ======================= -->
+<section class="tab" id="tab-agents">
+  <h2>agentes · IA multi-agente</h2>
+  <div class="card">
+    <p class="hint">agentes com papéis (orq, app, re, net, mem, auto), memória persistente em <code>/data/adb/anon_agents</code>, caixa de mensagens e lições compartilhadas automaticamente. o loop usa o modelo local + ferramentas da suíte (apps, re, rede, shell) e aprende com <code>LEARN</code> / delega com <code>DELEGATE</code>.</p>
+    <div class="grid">
+      <label>agente
+        <select id="ag-agent">
+          <option value="orq">orq — orquestrador</option>
+          <option value="app">app — apps/appmod</option>
+          <option value="re">re — engenharia reversa</option>
+          <option value="net">net — rede/osint</option>
+          <option value="mem">mem — memória</option>
+          <option value="auto">auto — manutenção</option>
+        </select>
+      </label>
+      <label>tarefa
+        <input id="ag-task" placeholder="ex: listar apps e ver info do chrome" autocomplete="off">
+      </label>
+    </div>
+    <div class="row">
+      <button id="ag-run" class="primary">executar agente</button>
+      <button id="ag-list">listar agentes</button>
+      <button id="ag-tools">ferramentas</button>
+      <button id="ag-inbox">inbox</button>
+    </div>
+    <div class="row">
+      <button id="ag-sync">sincronizar lições</button>
+      <button id="ag-update">auto-atualizar catálogo</button>
+      <button id="ag-stats">estatísticas</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3>memória + lições</h3>
+    <div class="grid">
+      <label>buscar memória
+        <input id="ag-q" placeholder="apps / apk / senha ..." autocomplete="off">
+      </label>
+      <label>lição para compartilhar
+        <input id="ag-lesson" placeholder="ex: unlock funciona em foo quando..." autocomplete="off">
+      </label>
+    </div>
+    <div class="row">
+      <button id="ag-search">buscar</button>
+      <button id="ag-mem">memória do agente</button>
+      <button id="ag-share">compartilhar lição</button>
+    </div>
+    <p class="hint">modo autônomo só executa ferramentas de leitura; para ferramentas que alteram apps: <code>ANON_AGENT_ALLOW_WRITE=1 sh tools/agents.sh run app "..."</code>. fila: <code>anon agents queue add|list|run</code> · daemon: <code>anon agents serve</code>. CLI também no Termux/Kali: <code>anon agents help</code>.</p>
+  </div>
+</section>
+
+<section class="tab" id="tab-guide">
+  <h2>self-test · which functions work</h2>
+  <div class="card">
+    <div class="row">
+      <button id="st-run" class="primary">run quick test</button>
+      <button id="st-full">full (+gzip)</button>
+      <button id="st-model">test local model</button>
+    </div>
+    <div class="tsum" id="st-sum">not run yet</div>
+    <div class="tlist" id="st-list"></div>
+    <p class="hint">quick checks root, shell applets, android commands, scripts, binaries, wordlists, revanced presets, brazilian docs + osint, report, skins, xposed + re, llm runtime + table. full adds <code>gzip -t</code> on every payload. test local model runs a real inference — first run inflates ~105 MB once.</p>
+  </div>
+
+  <h2>tutorial</h2>
+
+  <details class="tut">
+    <summary>1 · install, update, remove</summary>
+    <div class="tb">
+      <ol>
+        <li>KernelSU / KernelSU Next manager → <b>Modules</b> → <b>Install from storage</b> → pick <code>anon-ksu.zip</code> (on this phone: <code>/sdcard/Download/MTK/anon-ksu.zip</code>).</li>
+        <li>Reboot. The manager shows <b>ANON phone build</b> under modules; open its WebUI.</li>
+        <li>Update = install the new zip the same way + reboot. Remove = Modules tab in the app, or manager → Modules → remove → reboot.</li>
+        <li>First run: home tab → set <b>C2 host</b> + <b>token</b> → <b>save</b>. Then guide tab → <b>run quick test</b>.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="tut">
+    <summary>2 · home · config · agent</summary>
+    <div class="tb">
+      <p><b>status card</b>: agent = boot/collect loop pid alive, keylogger = getevent loop alive, uid = 0 when the manager runs the script as root, device = device id stored in <code>/data/local/tmp/anon.device</code>.</p>
+      <ol>
+        <li><b>start / stop / restart</b> — controls <code>anon/agent.sh</code> (pid in <code>/data/local/tmp/anon.pid</code>). service.sh already starts it on every boot once the network is up.</li>
+        <li><b>collect now</b> — snapshot into <code>anon/collect.sh</code>; <b>screenshot</b> — screencap into the collect dir; <b>show log</b> — tail of <code>/data/local/tmp/anon.log</code>.</li>
+        <li><b>keylogger on/off</b> — <code>anon/keylog.sh</code> via getevent, log at <code>/data/local/tmp/keys.log</code>.</li>
+        <li><b>config</b> — host without scheme is fine (<code>192.168.1.20</code> becomes <code>http://192.168.1.20:8080</code>), token stored as-is. Saved to <code>/data/adb/anon.conf</code>; save keeps label/sigil/accent/poll/llm too.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="tut">
+    <summary>3 · recon · net · wifi</summary>
+    <div class="tb">
+      <p>Enter one <b>host</b> (IP, name, URL) or a CIDR such as <code>192.168.1.0/24</code>, plus a port list like <code>22,80,443,8000-8100</code>.</p>
+      <ul>
+        <li><b>scan</b> — port scan of host/cidr; <b>ping sweep</b> — hosts alive on the network; <b>dns</b> — resolve name; <b>http</b> — headers/title; <b>banner</b> — first port grab.</li>
+        <li><b>net</b> — connections (tcp table), arp table, interfaces, iptables rules.</li>
+        <li><b>wifi</b> — scan, status, psk dump (root reads <code>WifiConfigStore.xml</code>; Android 13+ may need a reboot or different path).</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="tut">
+    <summary>4 · creds · payload · hash</summary>
+    <div class="tb">
+      <ul>
+        <li><b>creds</b> — pulls SMS, contacts, call log, accounts, and secrets from the root-accessible stores. Output is printed in the console; pipe/copy what you need.</li>
+        <li><b>payload</b> — pick type, lhost, lport → generates a one-liner (bash/python/nc/php/powershell/listener/msfvenom) printed to the console.</li>
+        <li><b>hash</b> — paste a hash + optional wordlist path. <b>identify</b> names the algorithm; <b>crack</b> tries the built-in wordlists (<code>tools/share/pass_top1000.txt</code>, <code>pass_top10k.txt</code>).</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="tut">
+    <summary>5 · ios profile + phish page</summary>
+    <div class="tb">
+      <ol>
+        <li><b>ios tab</b>: choose payload type (mdm / full / wifi / restrictions / exchange / mail / vpn / webclip), fill only what you need (mdm url, org, mail, vpn, webclip, wifi ssid/pass, CA, label) → <b>build .mobileconfig</b> → <code>/sdcard/Download/anon-ios.mobileconfig</code> (unsigned; sign with openssl smime on a PC if you need TLS trust).</li>
+        <li><b>fill from C2</b> sets the post url to <code>http://&lt;c2&gt;/ios/creds</code>. Pick a page type (icloud / appleid / mfa / sso) → <b>build phish page</b> → folder <code>/sdcard/Download/ios-phish</code> (serve it from a PC).</li>
+        <li>Captured credentials land on the C2 server: remote tab → <b>ios captures</b>, or server <code>/ios</code>.</li>
+        <li><b>export ios source</b> writes <code>Collector.swift</code> + <code>Info.plist</code> to <code>/sdcard/Download/anon-ios-src</code> for an Xcode build.</li>
+        <li><b>ios flex</b> stages FLEX (Flipboard Explorer) for iOS: tweak → <code>/sdcard/Download/anon-flex-tweak</code> (Theos, build.sh fetches FLEX 5.22.10), xcode app → <code>anon-flex-app</code> (AnonFlex.swift + Podfile/SPM), inject → <code>anon-flex-inject</code> (build-dylib.sh + inject-flex.sh for a decrypted ipa). CLI: <code>sh tools/presets.sh run flex-tweak|flex-app|flex-inject|flex-fetch</code>. Trigger inside the app: shake or three-finger triple-tap; Darwin <code>notifyutil -p net.anon.flex.toggle</code>.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="tut">
+    <summary>6 · github pack</summary>
+    <div class="tb">
+      <p><b>tools/bin</b> ships static aarch64 binaries: nmap, ncat, nping, tcpdump, sqlite3, curl (Android), plus gz-packed jq (musl), httpx, ffuf, gobuster, subfinder, dnsx, katana, nuclei, adb, fastboot, aapt, aapt2, zipalign.</p>
+      <ol>
+        <li>Enter <b>host / domain / url</b> + <b>ports</b>. Buttons run: nmap (syn when root), httpx, curl, gobuster/ffuf (wordlist <code>tools/share/dirs.txt</code>), katana crawler, nuclei (templates downloaded on first <b>nuclei templates</b>), subfinder/dnsx/gobuster dns for domains.</li>
+        <li><b>sqlite query</b> — db path + SQL (<code>.tables</code> if blank) using bundled sqlite3.</li>
+        <li><b>tcpdump</b> — on with interface, off, log (pcap/log path shown in console).</li>
+        <li>Heavy gz tools inflate once to <code>/data/local/tmp/anon-bin</code>; later calls reuse them. <b>list pack</b> shows the current bin list + wordlist sizes.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="tut">
+    <summary>7 · apps · appmod · revanced presets + modules</summary>
+    <div class="tb">
+      <p><b>apps</b>: type a package (<code>com.whatsapp</code>), then info, permissions, pull apk (saves to <code>/sdcard/Download/apk/</code>), launch, force-stop, clear data, disable/enable, uninstall user 0. <b>install apk</b> uses the top-right apk path field.</p>
+      <p><b>appmod</b>: scan flags / dump prefs / unlock premium rewrites the app's shared_prefs flags under root; aapt badging + permissions inspect an apk; zipalign 4 aligns an apk copy.</p>
+      <p><b>xposed · lsposed RE</b>: inspect an APK — package/label/version, manifest meta (<code>xposedmodule</code>, description, minversion, scope), legacy <code>assets/xposed_init</code>, new <code>META-INF/xposed/module.prop|java_init.list|scope.list</code>, app dex class descriptors + hook markers (<code>findAndHookMethod</code>, <code>XposedBridge</code>, <code>XC_MethodHook</code>). <b>installed xposed</b> scans third-party apps for xposed signatures and lists <code>/data/adb/lspd</code> db paths. <b>search</b> queries GitHub <code>Xposed-Modules-Repo</code> (falls back to global Xposed repos), <b>repo info</b> shows description + release assets, <b>pull apk</b> downloads the latest release apk into <code>/sdcard/Download</code>. CLI: <code>sh tools/xposed.sh help</code>.</p>
+      <p><b>revanced presets</b>:</p>
+      <ol>
+        <li>Pick a <b>preset</b> (YouTube, YouTube Music, Reddit, X, Instagram, TikTok, Twitch, Spotify, SoundCloud, Tumblr, Photomath, Nova, Pixiv, Bandcamp, or <b>generic</b> for anything). Leave package blank to use the preset package, or type any package + extra patches/options (comma separated patches, <code>Patch=key=value</code> options).</li>
+        <li><b>write PC preset</b> → <code>/sdcard/Download/revanced-presets/&lt;pkg&gt;.revanced.json</code> + <code>&lt;pkg&gt;-patch.sh</code>. Copy to a PC with ReVanced CLI + patches, run the script against the original apk to produce the patched apk.</li>
+        <li><b>build revanced module</b> → needs the patched apk on the phone (field above). It creates <code>/data/adb/modules/anon_rev_&lt;pkg&gt;</code> with <code>module.prop</code>, the patched apk, and boot scripts that resolve the installed base.apk via <code>pm path</code> and bind-mount the patched apk over it (service re-checks 10 s after boot). Reboot to apply; log at <code>/data/local/tmp/anon_rev_&lt;slug&gt;.log</code>.</li>
+        <li>Works best for apps that do not enforce their own signature; if an app rejects the mount, install the patched apk normally via ReVanced Manager instead. Remove the module from the modules tab or manager and reboot to roll back.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="tut">
+    <summary>8 · brute</summary>
+    <div class="tb">
+      <ol>
+        <li>Mode: http-basic, http-form, ftp, sftp (ssh), imap, pop3, redis. Target = host or URL; port blank uses the service default; jobs = parallel workers.</li>
+        <li>http-form needs user field name, pass field name and a fail marker (text shown on failed login).</li>
+        <li>Wordlists blank = <code>tools/share/users.txt</code> and <code>pass_top1000.txt</code>; or type your own paths (e.g. <code>/sdcard/pass.txt</code>). <b>wordlists</b> prints what is bundled.</li>
+        <li>Found credentials print as they land; run for authorized targets, mind lockouts.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="tut">
+    <summary>9 · remote · C2 + ncat listener</summary>
+    <div class="tb">
+      <p>C2 server: <code>anon_c2.py</code> (bundled at <code>tools/c2/anon_c2.py</code>; run on a laptop with python3, set token + port, put the laptop IP in home config).</p>
+      <ul>
+        <li><b>c2 status / devices / loot / results / ios captures</b> — query the server over the configured URL + bearer token.</li>
+        <li><b>queue</b> — sends a command for this phone or the device id you type; quick buttons queue <code>@snapshot</code>, <code>@screenshot</code>, <code>id</code>, 3rd-party app list.</li>
+        <li><b>shell listener</b> — <code>listen</code> binds ncat on the port (root); <code>stop listener</code> kills it; <code>connect shell out</code> calls back to host:port. Use only on your own devices/network.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="tut">
+    <summary>10 · exploit · adb · mtk-su · zygote</summary>
+    <div class="tb">
+      <ul>
+        <li><b>check</b> — fingerprint: model, android, patch, kernel, soc, selinux, boot state, su/ksu. <b>cve matrix</b> — offline list of root paths. <b>bundled list</b> — payloads shipped (mtk-su arm64/arm, adb, fastboot…). <b>local root try</b> — attempts local path (mtk-su on MediaTek).</li>
+        <li><b>adb host</b> — this phone drives another phone over USB-OTG or wireless debugging: adb devices, adb connect host:port, adb shell command. <b>mtk-su</b> pushes the bundled MTK exploit to the selected serial and runs id (CVE-2020-0069; old MediaTek kernels only).</li>
+        <li><b>zygote inject</b> — CVE-2024-31317: needs a target reachable over adb, runs the typed command as system uid via the zygote injection payload (v11/v12 auto or forced). Not root, patched on 2024-06+ builds.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="tut">
+    <summary>11 · offline llm · cmd + explain</summary>
+    <div class="tb">
+      <ol>
+        <li><b>switch</b> turns the offline agent on/off (<code>ANON_LLM=1|0</code> in <code>/data/adb/anon.conf</code>). Off → cmd/explain refuse immediately. No daemon, no network.</li>
+        <li><b>cmd</b> — task → one shell command. The built-in Android table answers common tasks exactly (battery, wifi, packages, ip, storage, processes, props, settings screens, app actions by package, EN + PT). Anything else goes to the local SmolLM2-135M model and is validated before printing (marked “llm guess”).</li>
+        <li><b>explain</b> — command → 1–2 plain sentences; table covers ~55 commands/flags, unknown goes to the model.</li>
+        <li>First model call inflates <code>tools/llm/model.gguf.gz</code> to <code>/data/local/tmp/llm/model.gguf</code> (~105 MB, one time). Log: <code>/data/local/tmp/llm.log</code>. Guide → <b>test local model</b> proves inference end-to-end.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="tut">
+    <summary>12 · modules · theme · shell</summary>
+    <div class="tb">
+      <ul>
+        <li><b>modules</b> — list installed modules, dirs + free space, info/enable/disable/remove (next boot) / delete now / install zip (staged in <code>modules_update</code>) / reboot. Install & delete are real system changes — double-check the id/zip.</li>
+        <li><b>theme</b> — label, sigil, accent hex or swatches (ice/ember/toxic/blood/violet/gold/mono), agent poll seconds; save writes the same <code>anon.conf</code>.</li>
+        <li><b>skin</b> — <b>ios glass</b> frosted blur cards and dock · <b>ios</b> inset grouped solid dark · <b>miuix</b> HyperOS material with pill buttons and big rounds; stored as <code>ANON_SKIN</code> and applied before first paint.</li>
+        <li><b>report</b> — home → report writes <code>/sdcard/Download/anon-report.txt</code>: device, root/security, storage, battery, network, config with token masked, modules, inventory, log tail. CLI: <code>sh tools/report.sh [--stdout|outfile]</code>.</li>
+        <li><b>shell</b> — run any command as root through the manager bridge; output pins in the console dock (tap its label to expand).</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="tut">
+    <summary>13 · docs + osint (cpf · cnpj · lookups)</summary>
+    <div class="tb">
+      <p><b>documents</b> — offline math, bundled <code>tools/share/osint/doc.awk</code>:</p>
+      <ul>
+        <li><b>check</b> — paste any formatted or raw number of the selected type → valid/invalid + normalized digits. Covers CPF, CNPJ (numeric and the 2026 alphanumeric 12+2 layout), PIS/NIS/PASEP, CNH, Título de Eleitor (8 seq + UF 01–28 + 2 DV, TSE Res. 23.659/2021), CNS/SUS, RENAVAM, placa (old + Mercosul format).</li>
+        <li><b>mask</b> — normalizes and prints the number in canonical punctuation.</li>
+        <li><b>generate</b> — random valid number of that type; <b>generate CNPJ α</b> builds an alphanumeric CNPJ (12 base positions from 0-9A-Z, check digits ASCII−48 mod 11).</li>
+        <li><b>crack mask</b> — type a partial pattern: <code>?</code> = unknown digit, <code>*</code> = unknown digit or letter (CNPJ/placa). It brute-forces every combination and prints only cases whose check digits validate, e.g. <code>529.982.24?-??</code> → 10 valid CPFs. Combinations above <code>OSINT_MAX</code> (default 500000) abort — add fixed digits to narrow. In shell: <code>osint.sh cpf crack '529.982.24?-??'</code>.</li>
+      </ul>
+      <p><b>lookups</b> — network via bundled curl + jq + CA bundle:</p>
+      <ul>
+        <li><b>cnpj lookup</b> — public Receita data through BrasilAPI, ReceitaWS fallback (razão social, situação, CNAE, endereço, QSA, telefone, email).</li>
+        <li><b>cep</b> — BrasilAPI → ViaCEP; <b>ddd</b> — local table of 67 DDD codes → state + city; <b>phone</b> — +55/D DDD parse, mobile vs landline, E.164.</li>
+        <li><b>email</b> — syntax, bundled disposable list, MX (DoH), gravatar hash check.</li>
+        <li><b>username</b> — checks 8 public sites: GitHub API, GitLab API, Reddit, Hacker News, Keybase, dev.to, Docker Hub, Telegram public page.</li>
+        <li><b>domain</b> — A/AAAA/MX/NS/TXT over DNS-over-HTTPS + RDAP registrar/events. <b>ip</b> — ipwho.is geo/ASN + RDAP allocation range.</li>
+        <li><b>extract</b> — from pasted text: valid CPF/CNPJ, emails, phones with DDD state.</li>
+      </ul>
+      <p>CLI: <code>sh tools/osint.sh doc list</code> for the full command map. Env: <code>OSINT_TIMEOUT</code> (per request, default 20 s), <code>OSINT_MAX</code> (crack cap), <code>DOC_ALPHA=1</code> (default gen CNPJ alphanumeric), <code>ANON_DOH</code> (DoH endpoint).</p>
+    </div>
+  </details>
+
+  <details class="tut">
+    <summary>14 · logs · files · troubleshooting</summary>
+    <div class="tb">
+      <p>Key paths on the phone:</p>
+      <ul>
+        <li><code>/data/adb/modules/anon_phone</code> — module (read-only while active; edit via modules tab or reinstall).</li>
+        <li><code>/data/adb/anon.conf</code> — host/token/label/sigil/accent/poll/llm/skin/tag/mode/density/radius/font/fx.</li>
+        <li><code>/sdcard/Download/anon-report.txt</code> — diagnostic report from home → report (token masked).</li>
+        <li><code>/data/local/tmp/anon.log</code>, <code>keys.log</code>, <code>llm.log</code>, <code>anon_rev_*.log</code> — logs; <code>/data/local/tmp/anon-bin</code> — inflated pack binaries; <code>/data/local/tmp/llm</code> — inflated model.</li>
+        <li>Outputs: <code>/sdcard/Download/</code> (anon-ios.mobileconfig, ios-phish, apk pulls, revanced-presets, anon-ios-src).</li>
+      </ul>
+      <p>If a button prints nothing or fails, run guide → <b>run quick test</b>; the failing row tells you what is missing. If a gz tool fails to run, run <b>full (+gzip)</b> to verify payloads. Manager WebUI not loading → open the module page in the manager and retry/reinstall the zip.</p>
+    </div>
+  </details>
+
+  <details class="tut">
+    <summary>15 · reverse engineering · decompile + native</summary>
+    <div class="tb">
+      <p>Type a <b>file</b> (apk, dex, jar, class, .so or any binary), optional <b>output dir</b> (default <code>/sdcard/Download/re/&lt;name&gt;_java|smali</code>, falls back under state if unwritable), optional <b>pattern</b> filter and hex offset/length.</p>
+      <ul>
+        <li><b>info</b> — magic/type/size/sha256 + summary; <b>apk summary</b> — package, label, version, sdk, dex/asset/lib counts, xposed api; <b>manifest</b> — decoded AndroidManifest (xmltree, pattern filters lines); <b>zip list</b> — entries.</li>
+        <li><b>decompile java</b> / <b>decompile smali</b> — bundled static <code>tools/bin/garlic</code> (aarch64 musl) writes .java or .smali into the output dir, multithreaded, no network. Grep the tree with <b>grep output</b> (file field = dir, pattern = regex).</li>
+        <li><b>classes</b> — dex class descriptors via system dexdump (strings fallback), pattern filters. <b>elf / .so</b> — readelf header/dynamic/symbols + import/export counts + interesting strings, pattern filters. <b>strings</b> — printable strings (min length <code>RE_STR_MIN</code>, default 4). <b>hex</b> — xxd/od dump at offset and length.</li>
+        <li><b>modes</b> (CLI subcommands, also via the <b>mode / preset</b> select): <b>dex</b> header (magic/checksum/ids/class count/offsets); <b>flags</b> manifest security flags (debuggable, allowBackup, cleartext, extractNativeLibs…); <b>components</b> activities/aliases/services/receivers/providers with exported/implicit verdict; <b>permissions</b> used + defined; <b>resources</b> aapt resource table; <b>disasm</b> dexdump -d class blocks (pattern = class name, outfile = full dump); <b>secrets</b> AWS/Google/Stripe/GitHub/Slack/JWT/Telegram/Discord/Firebase/private-key/email/IP/cred keywords; <b>endpoints</b> URLs/hosts/IPs/emails with counts; <b>decode</b> base64 + hex printable strings; <b>callgraph</b> garlic call/string CSV graphs; <b>native</b> per-lib NEEDED/JNI exports/imports/suspicious symbols/indicators; <b>entropy</b> Shannon bits/byte (packer heuristic); <b>apkdiff</b> entry-set diff + version compare; <b>scan</b> bulk triage of a directory of apks (pkg/version/sdk/entries/dex/libs/components).</li>
+        <li><b>presets</b>: <code>unpack</code> (info+apk+manifest+classes+java+smali), <code>audit</code> (full report: flags/components/dex/secrets/endpoints/native/indicators), <code>triage</code> (flags+components+permissions+resources+dex), <code>secrets</code>, <code>native</code>, <code>hooks</code> (xposed smali + call sites), <code>malware</code> (audit+entropy+decode). CLI: <code>sh tools/re.sh presets</code> · <code>sh tools/re.sh preset &lt;name&gt; &lt;file&gt; [outdir]</code>.</li>
+        <li>Xposed/LSPosed modules: <b>installed xposed</b> scans installed 3rd-party apps in parallel (legacy <code>assets/xposed_init</code> or manifest <code>xposedmodule</code>; modern <code>META-INF/xposed/*</code>, ~14 s for 130+ apps) and lists <code>/data/adb/lspd</code> db paths. CLI: <code>sh tools/xposed.sh decompile &lt;apk&gt; java|smali</code> and <code>hooks &lt;apk&gt;</code> (smali decompile + hook call sites: <code>hook(</code>, <code>XposedBridge</code>, <code>XposedHelpers</code>, <code>XC_MethodHook</code>, <code>libxposed</code>).</li>
+        <li>New: <code>axml dec|attrs|patch</code> decodes and patches binary AndroidManifest (bool/int/string, anonaxml); <code>pcap &lt;file.pcap|pcapng&gt;</code> flows/talkers/dns/http/tls/creds (anonpcap); modules card adds online KernelSU registry <code>search / remote / pull / audit</code>; xposed <code>catalog</code> searches the official LSPosed catalog (1800+ pkgs).</li>
+        <li>Modes + presets: toggle <b>simple / advanced</b> with the pill at the top; simple keeps home/apps/modules/theme/guide and one-tap presets; advanced unlocks every tab and the advanced preset row. CLI: <code>sh tools/presets.sh list|run &lt;name&gt;|mode simple|advanced|look &lt;ice|ember|toxic|blood|mono|sakura&gt;</code>.</li>
+        <li>Env overrides: <code>RE_OUT</code>, <code>RE_THREADS</code>, <code>RE_MAX</code>, <code>RE_STR_MIN</code>, <code>RE_STREAM_MAX</code>, <code>RE_DECODE_MAX</code>, <code>RE_NATIVE_MAX</code>, <code>RE_ENTROPY_MAX</code>, <code>RE_AUDIT_LINES</code>, <code>RE_DISASM_LINES</code>, <code>RE_SCAN_MAX</code>, <code>ANON_GARLIC</code>, <code>ANON_STATE</code>; xposed scan: <code>XP_JOBS</code>, <code>XP_MAX_APPS</code>. Large decompile/disasm output: grep it or write to a file instead of reading the whole tree.</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<!-- ======================= MODULES ======================= -->
+<section class="tab" id="tab-modules">
+  <h2>modules · KernelSU / Magisk</h2>
+  <div class="card tight">
+    <div class="row">
+      <button id="m-list">list modules</button>
+      <button id="m-dirs">dirs + space</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="grid">
+      <label>module id
+        <input id="m-id" placeholder="anon_phone" autocomplete="off">
+      </label>
+      <label>zip path
+        <input id="m-zip" value="/sdcard/Download/anon-ksu.zip" placeholder="/sdcard/Download/module.zip" autocomplete="off">
+      </label>
+    </div>
+    <div class="row">
+      <button id="m-info">info</button>
+      <button id="m-enable">enable</button>
+      <button id="m-disable">disable</button>
+      <button id="m-remove">mark remove (next boot)</button>
+    </div>
+    <div class="row">
+      <button id="m-install" class="primary">install zip</button>
+      <button id="m-delete">delete now</button>
+      <button id="m-reboot">reboot</button>
+    </div>
+    <div class="row">
+      <button id="m-search">search registry</button>
+      <button id="m-remote">remote info</button>
+      <button id="m-pull">pull zip</button>
+      <button id="m-audit">audit</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= THEME ======================= -->
+<section class="tab" id="tab-theme">
+  <h2>personalization</h2>
+  <div class="card">
+    <div class="grid">
+      <label>label
+        <input id="p-label" placeholder="ANON" autocomplete="off">
+      </label>
+      <label>sigil
+        <input id="p-sigil" placeholder="depth holds..." autocomplete="off">
+      </label>
+    </div>
+    <div class="grid">
+      <label>accent hex
+        <input id="p-accent" placeholder="#4cc9f0" autocomplete="off">
+      </label>
+      <label>picker
+        <input id="p-picker" type="color" value="#4cc9f0">
+      </label>
+    </div>
+    <div class="grid">
+      <label>poll seconds (agent loop)
+        <input id="p-poll" type="number" min="5" max="3600" placeholder="30" autocomplete="off">
+      </label>
+      <label>tagline (small line under the sigil)
+        <input id="p-tag" placeholder="root bench · local" autocomplete="off">
+      </label>
+    </div>
+    <div class="grid">
+      <label>mode
+        <select id="p-mode">
+          <option value="advanced">advanced — full toolbox</option>
+          <option value="simple">simple — easy buttons</option>
+        </select>
+      </label>
+      <label>density
+        <select id="p-density">
+          <option value="cozy">cozy</option>
+          <option value="compact">compact</option>
+        </select>
+      </label>
+    </div>
+    <div class="grid">
+      <label>corners
+        <select id="p-radius">
+          <option value="soft">soft</option>
+          <option value="round">round</option>
+          <option value="sharp">sharp</option>
+        </select>
+      </label>
+      <label>font
+        <select id="p-font">
+          <option value="sans">sans</option>
+          <option value="mono">mono</option>
+          <option value="serif">serif</option>
+        </select>
+      </label>
+    </div>
+    <div class="grid">
+      <label>motion
+        <select id="p-fx">
+          <option value="on">on — glow + drift</option>
+          <option value="off">off — still</option>
+        </select>
+      </label>
+    </div>
+    <div class="row" id="p-swatches">
+      <button class="swatch" data-accent="#4cc9f0">ice</button>
+      <button class="swatch" data-accent="#ff8a3d">ember</button>
+      <button class="swatch" data-accent="#7ee787">toxic</button>
+      <button class="swatch" data-accent="#ff5c5c">blood</button>
+      <button class="swatch" data-accent="#b388ff">violet</button>
+      <button class="swatch" data-accent="#e6c15c">gold</button>
+      <button class="swatch" data-accent="#c9d7e3">mono</button>
+      <button class="swatch" data-accent="#ff6fa5">rose</button>
+      <button class="swatch" data-accent="#a3e635">lime</button>
+      <button class="swatch" data-accent="#38bdf8">sky</button>
+    </div>
+    <div class="row">
+      <button id="p-save" class="primary">save theme</button>
+      <button id="p-reset">reset</button>
+    </div>
+  </div>
+
+  <h2>quick looks</h2>
+  <div class="card tight">
+    <div class="row" id="p-looks">
+      <button class="lookbtn" data-look="ice">ice</button>
+      <button class="lookbtn" data-look="ember">ember</button>
+      <button class="lookbtn" data-look="toxic">toxic</button>
+      <button class="lookbtn" data-look="blood">blood</button>
+      <button class="lookbtn" data-look="mono">mono</button>
+      <button class="lookbtn" data-look="sakura">sakura</button>
+    </div>
+    <p class="hint">one tap sets accent + skin + corners + font + density + motion together.</p>
+  </div>
+
+  <h2>skin</h2>
+  <div class="card tight">
+    <div class="row" id="p-skins">
+      <button class="skinbtn on" data-skin="glass">ios glass</button>
+      <button class="skinbtn" data-skin="ios">ios</button>
+      <button class="skinbtn" data-skin="miuix">miuix</button>
+      <button class="skinbtn" data-skin="amoled">amoled</button>
+      <button class="skinbtn" data-skin="terminal">terminal</button>
+    </div>
+    <p class="hint">glass = frosted blur · ios = inset grouped · miuix = hyperos material · amoled = pure black flat · terminal = green mono · saved as <code>ANON_SKIN</code></p>
+  </div>
+</section>
+
+<!-- ======================= SHELL ======================= -->
+<section class="tab" id="tab-shell">
+  <h2>shell · root</h2>
+  <div class="card">
+    <h3>termux + kali linux</h3>
+    <p class="hint">instala o comando <code>anon</code> no Termux e nos chroots Kali detectados (bind do runtime + wrapper). todas as funções desta suíte e o daemon de IA local (OpenAI compatível em 127.0.0.1:18789) rodam por lá também.</p>
+    <div class="row">
+      <button id="btn-termux" class="primary">conectar termux / kali</button>
+    </div>
+  </div>
+  <div class="card">
+    <label>command
+      <input id="cmd" placeholder="id" autocomplete="off">
+    </label>
+    <div class="row">
+      <button id="btn-run" class="primary">run</button>
+    </div>
+    <p class="hint">runs through the KernelSU WebUI bridge as root · output pins in the console dock</p>
+  </div>
+</section>
+
+</main>
+
+<div class="console" id="console">
+  <div class="chead" id="chead"><span class="k">output</span><button id="btn-clearout">clear</button></div>
+  <pre id="out">[MAHI68] ready — shell only, no termux, no python</pre>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

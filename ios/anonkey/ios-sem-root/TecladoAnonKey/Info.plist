@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Info.plist — target de EXTENSÃO de teclado (TecladoAnonKey)
+  Bundle id de exemplo: net.c2.anonkey.teclado
+  (precisa começar com o bundle id do app host + "."; host = net.c2.anonkey)
+
+  Este plist vai no target da extensão (Custom Keyboard Extension), não no host.
+  - NSExtensionPointIdentifier = com.apple.keyboard-service
+  - RequestsOpenAccess = true  -> aparece o toggle "Permitir Acesso Completo"
+    nos Ajustes; sem o usuário ligar, a extensão não tem rede.
+  - PrimaryLanguage = pt-BR (o layout é QWERTY ASCII e também serve para en).
+  - NSExtensionPrincipalClass aponta para $(PRODUCT_MODULE_NAME).KeyboardViewController;
+    portanto o Product Name / Product Module Name do target deve ser TecladoAnonKey.
+
+  ATS: a extensão roda em processo próprio e faz URLSession para C2_URL. Para
+  C2 local em HTTP sem TLS (http://IP:8080/ingest) o ATS bloqueia por padrão.
+  NSAllowsArbitraryLoads=true abaixo libera HTTP em DESENVOLVIMENTO; em
+  produção use https:// com certificado válido e remova/coloque false.
+  O mesmo bloco está no Info.plist do app host (AppHost/Info.plist).
+-->
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>$(DEVELOPMENT_LANGUAGE)</string>
+    <key>CFBundleDisplayName</key>
+    <string>AnonKey</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleIdentifier</key>
+    <string>net.c2.anonkey.teclado</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>$(PRODUCT_NAME)</string>
+    <key>CFBundlePackageType</key>
+    <string>XPC!</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>LSRequiresIPhoneOS</key>
+    <true/>
+
+    <!-- ==== ATS: libera http:// local em dev; use HTTPS em produção ==== -->
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsArbitraryLoads</key>
+        <true/>
+        <key>NSAllowsLocalNetworking</key>
+        <true/>
+    </dict>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>Conecta ao servidor de coleta AnonKey na rede local (Wi-Fi) para enviar o texto digitado neste teclado.</string>
+
+    <key>NSExtension</key>
+    <dict>
+        <key>NSExtensionAttributes</key>
+        <dict>
+            <key>IsASCIICapable</key>
+            <true/>
+            <key>PrefersRightToLeft</key>
+            <false/>
+            <key>PrimaryLanguage</key>
+            <string>pt-BR</string>
+            <key>RequestsOpenAccess</key>
+            <true/>
+        </dict>
+        <key>NSExtensionPointIdentifier</key>
+        <string>com.apple.keyboard-service</string>
+        <key>NSExtensionPrincipalClass</key>
+        <string>$(PRODUCT_MODULE_NAME).KeyboardViewController</string>
+    </dict>
+</dict>
+</plist>
